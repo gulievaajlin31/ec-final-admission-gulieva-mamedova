@@ -1,0 +1,137 @@
+// src/components/Footer.jsx
+// Подвал сайта: название колледжа, контакты приёмной комиссии, навигация, соцсети.
+import {
+  ArrowRight,
+  ArrowUp,
+  Camera,
+  Clock,
+  GraduationCap,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+} from 'lucide-react';
+import { collegeInfo, navigation, applyButton } from '../data/navigation';
+import { contacts, socials, footerText } from '../data/footerData';
+import './Footer.css';
+
+const socialIcons = { Camera, Send, MessageCircle };
+
+// Одна строка контакта: иконка + текст (+ ссылка, если передана href)
+function ContactItem({ icon: Icon, href, children, external = false }) {
+  const content = (
+    <>
+      <Icon size={18} aria-hidden="true" className="footer__contact-icon" />
+      <span>{children}</span>
+    </>
+  );
+
+  return (
+    <li className="footer__contact">
+      {href ? (
+        <a
+          href={href}
+          className="footer__contact-link"
+          {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+        >
+          {content}
+        </a>
+      ) : (
+        <span className="footer__contact-link">{content}</span>
+      )}
+    </li>
+  );
+}
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="footer" id="contacts">
+      <div className="footer__inner">
+        {/* ---------- О колледже ---------- */}
+        <div className="footer__col footer__col--about">
+          <a href="#top" className="footer__logo">
+            <span className="footer__logo-icon">
+              <GraduationCap size={22} aria-hidden="true" />
+            </span>
+            <span className="footer__logo-text">
+              <span className="footer__logo-name">{collegeInfo.name}</span>
+              <span className="footer__logo-sub">{collegeInfo.subtitle}</span>
+            </span>
+          </a>
+          <p className="footer__about">{footerText.about}</p>
+
+          <a href={applyButton.href} className="footer__cta">
+            {applyButton.label}
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* ---------- Навигация ---------- */}
+        <nav className="footer__col" aria-label="Навигация в подвале">
+          <h2 className="footer__heading">Абитуриенту</h2>
+          <ul className="footer__list">
+            {navigation.map((item) => (
+              <li key={item.id}>
+                <a href={item.href} className="footer__link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* ---------- Контакты ---------- */}
+        <div className="footer__col">
+          <h2 className="footer__heading">Приёмная комиссия</h2>
+          <ul className="footer__list">
+            <ContactItem icon={Phone} href={`tel:${contacts.phone}`}>
+              {contacts.phoneDisplay}
+            </ContactItem>
+            <ContactItem icon={MessageCircle} href={contacts.whatsapp} external>
+              Написать в WhatsApp
+            </ContactItem>
+            <ContactItem icon={Mail} href={`mailto:${contacts.email}`}>
+              {contacts.email}
+            </ContactItem>
+            <ContactItem icon={MapPin} href={contacts.mapUrl} external>
+              {contacts.address}
+            </ContactItem>
+            <ContactItem icon={Clock}>{contacts.workHours}</ContactItem>
+          </ul>
+
+          <ul className="footer__socials">
+            {socials.map((social) => {
+              const Icon = socialIcons[social.iconName];
+              return (
+                <li key={social.id}>
+                  <a
+                    href={social.href}
+                    className="footer__social"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+
+      <div className="footer__bottom">
+        <p>
+          © {year} {collegeInfo.name}. Все права защищены.
+        </p>
+        <a href="#top" className="footer__top-link">
+          Наверх <ArrowUp size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </footer>
+  );
+}

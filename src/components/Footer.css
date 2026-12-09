@@ -1,0 +1,225 @@
+/* src/components/Footer.css — mobile-first: 375px → 768px → 1280px */
+
+.footer {
+  --footer-bg: #0f172a;
+  --footer-text: #e2e8f0;
+  --footer-muted: #94a3b8;
+  --footer-accent: #60a5fa;
+  --footer-border: rgba(148, 163, 184, 0.2);
+
+  margin-top: auto;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  scroll-margin-top: 64px;
+}
+
+.footer *,
+.footer *::before,
+.footer *::after {
+  box-sizing: border-box;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+}
+
+/* ---------- Логотип и описание ---------- */
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer__logo-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #1e5bd8;
+  color: #fff;
+}
+
+.footer__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.footer__logo-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.footer__logo-sub {
+  font-size: 12px;
+  color: var(--footer-muted);
+}
+
+.footer__about {
+  margin: 16px 0 0;
+  max-width: 380px;
+  color: var(--footer-muted);
+}
+
+.footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #1e5bd8;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.footer__cta:hover {
+  background: #1749b0;
+}
+
+/* ---------- Колонки ---------- */
+.footer__heading {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.footer__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link,
+.footer__contact-link {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer__contact-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--footer-accent);
+}
+
+a.footer__link:hover,
+a.footer__contact-link:hover {
+  color: var(--footer-accent);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Соцсети ---------- */
+.footer__socials {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--footer-border);
+  border-radius: 10px;
+  color: var(--footer-text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer__social:hover {
+  background: #1e5bd8;
+  border-color: #1e5bd8;
+  color: #fff;
+}
+
+/* ---------- Нижняя строка ---------- */
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  border-top: 1px solid var(--footer-border);
+  color: var(--footer-muted);
+  font-size: 13px;
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--footer-muted);
+  text-decoration: none;
+}
+
+.footer__top-link:hover {
+  color: var(--footer-accent);
+}
+
+/* ---------- Планшет: от 768px ---------- */
+@media (min-width: 768px) {
+  .footer__inner {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 56px 32px 40px;
+  }
+
+  .footer__col--about {
+    grid-column: 1 / -1;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px 28px;
+  }
+}
+
+/* ---------- Десктоп: от 1280px ---------- */
+@media (min-width: 1280px) {
+  .footer__inner {
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 48px;
+    padding: 72px 32px 48px;
+  }
+
+  .footer__col--about {
+    grid-column: auto;
+  }
+}
