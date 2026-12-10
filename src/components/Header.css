@@ -1,0 +1,210 @@
+/* src/components/Header.css */
+
+:root {
+  --header-bg: #ffffff;
+  --header-text: #1b2430;
+  --header-muted: #5b6776;
+  --header-accent: #1e5bd8;
+  --header-accent-hover: #1749b0;
+  --header-border: #e3e8ef;
+  --header-height: 64px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1200px;
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Логотип ---------- */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--header-text);
+  text-decoration: none;
+}
+
+.header__logo-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--header-accent);
+  color: #fff;
+}
+
+.header__logo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.header__logo-name {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header__logo-sub {
+  font-size: 12px;
+  color: var(--header-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Навигация (мобильная: выпадающая панель) ---------- */
+.header__nav {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 20px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 12px 24px rgba(27, 36, 48, 0.08);
+}
+
+.header__nav--open {
+  display: flex;
+}
+
+.header__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  display: block;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--header-border);
+  color: var(--header-text);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header__link:hover,
+.header__link:focus-visible {
+  color: var(--header-accent);
+}
+
+/* ---------- Кнопка «Подать заявку» ---------- */
+.header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--header-accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.header__cta:hover,
+.header__cta:focus-visible {
+  background: var(--header-accent-hover);
+}
+
+/* На мобильных кнопка в шапке скрыта — она внутри меню */
+.header__cta--desktop {
+  display: none;
+}
+
+.header__cta--in-menu {
+  margin-top: 12px;
+}
+
+/* ---------- Бургер ---------- */
+.header__burger {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--header-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--header-text);
+  cursor: pointer;
+}
+
+.header__burger:hover {
+  background: #f3f6fa;
+}
+
+/* ---------- Десктоп ---------- */
+@media (min-width: 900px) {
+  .header__burger {
+    display: none;
+  }
+
+  .header__nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .header__list {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .header__link {
+    padding: 8px 0;
+    border: 0;
+    font-size: 15px;
+  }
+
+  .header__cta--in-menu {
+    display: none;
+  }
+
+  .header__cta--desktop {
+    display: inline-flex;
+  }
+}
+
+/* Очень узкие экраны (≤ 360px) */
+@media (max-width: 360px) {
+  .header__logo-name {
+    font-size: 14px;
+  }
+  .header__logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
