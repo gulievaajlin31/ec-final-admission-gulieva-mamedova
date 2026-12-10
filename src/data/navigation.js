@@ -1,5 +1,8 @@
 // src/data/navigation.js
-// Пункты меню приёмной комиссии Инженерного колледжа
+// Пункты меню приёмной комиссии Инженерного колледжа.
+// to — адрес для <Link>/<NavLink> из react-router-dom:
+//   '/how-to-apply'  — отдельная страница (подсвечивается как активная через NavLink);
+//   '/#programs'     — блок на главной: переходим на «/» и прокручиваем к id="programs".
 
 export const collegeInfo = {
   name: 'Инженерный колледж',
@@ -7,15 +10,18 @@ export const collegeInfo = {
 };
 
 export const navigation = [
-  { id: 'programs', label: 'Специальности', href: '#programs' },
-  { id: 'rules', label: 'Правила приёма', href: '#rules' },
-  { id: 'documents', label: 'Документы', href: '#documents' },
-  { id: 'dates', label: 'Сроки', href: '#dates' },
-  { id: 'tuition', label: 'Стоимость', href: '#tuition' },
-  { id: 'contacts', label: 'Контакты', href: '#contacts' },
+  { id: 'how-to-apply', label: 'Как поступить', to: '/how-to-apply' },
+  { id: 'programs', label: 'Специальности', to: '/#programs' },
+  { id: 'dates', label: 'Сроки', to: '/#dates' },
+  { id: 'documents', label: 'Документы', to: '/how-to-apply#documents' },
+  { id: 'tuition', label: 'Стоимость', to: '/how-to-apply#tuition' },
+  { id: 'contacts', label: 'Контакты', to: '#contacts' }, // подвал есть на каждой странице
 ];
 
 export const applyButton = {
   label: 'Подать заявку',
-  href: '#apply',
+  to: '/#apply',
 };
+
+// Ссылка ведёт на отдельную страницу (без якоря) — для неё используем NavLink
+export const isPageLink = (to) => !to.includes('#');

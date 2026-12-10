@@ -111,6 +111,13 @@
   color: var(--header-accent);
 }
 
+/* Активная страница (класс ставит NavLink) */
+.header__link--active {
+  color: var(--header-accent);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--header-accent);
+}
+
 /* ---------- Кнопка «Подать заявку» ---------- */
 .header__cta {
   display: inline-flex;

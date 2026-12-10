@@ -1,7 +1,8 @@
 // src/components/Header.jsx
 import { useState, useEffect } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { GraduationCap, Menu, X, ArrowRight } from 'lucide-react';
-import { collegeInfo, navigation, applyButton } from '../data/navigation';
+import { collegeInfo, navigation, applyButton, isPageLink } from '../data/navigation';
 import './Header.css';
 
 export default function Header() {
@@ -24,7 +25,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header__inner">
-        <a href="#top" className="header__logo" onClick={closeMenu}>
+        <Link to="/" className="header__logo" onClick={closeMenu}>
           <span className="header__logo-icon">
             <GraduationCap size={24} aria-hidden="true" />
           </span>
@@ -32,7 +33,7 @@ export default function Header() {
             <span className="header__logo-name">{collegeInfo.name}</span>
             <span className="header__logo-sub">{collegeInfo.subtitle}</span>
           </span>
-        </a>
+        </Link>
 
         <nav
           id="main-nav"
@@ -42,27 +43,42 @@ export default function Header() {
           <ul className="header__list">
             {navigation.map((item) => (
               <li key={item.id}>
-                <a href={item.href} className="header__link" onClick={closeMenu}>
-                  {item.label}
-                </a>
+                {isPageLink(item.to) ? (
+                  // NavLink сам подсвечивает пункт, если мы на этой странице
+                  <NavLink
+                    to={item.to}
+                    end
+                    className={({ isActive }) =>
+                      `header__link ${isActive ? 'header__link--active' : ''}`
+                    }
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </NavLink>
+                ) : (
+                  // Якорь на блок страницы — активным не подсвечиваем
+                  <Link to={item.to} className="header__link" onClick={closeMenu}>
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
 
-          <a
-            href={applyButton.href}
+          <Link
+            to={applyButton.to}
             className="header__cta header__cta--in-menu"
             onClick={closeMenu}
           >
             {applyButton.label}
             <ArrowRight size={18} aria-hidden="true" />
-          </a>
+          </Link>
         </nav>
 
-        <a href={applyButton.href} className="header__cta header__cta--desktop">
+        <Link to={applyButton.to} className="header__cta header__cta--desktop">
           {applyButton.label}
           <ArrowRight size={18} aria-hidden="true" />
-        </a>
+        </Link>
 
         <button
           type="button"

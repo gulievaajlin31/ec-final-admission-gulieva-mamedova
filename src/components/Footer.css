@@ -131,6 +131,12 @@ a.footer__contact-link:hover {
   color: var(--footer-accent);
 }
 
+/* Активная страница (класс ставит NavLink) */
+.footer__link--active {
+  color: var(--footer-accent);
+  font-weight: 700;
+}
+
 .footer a:focus-visible {
   outline: 2px solid var(--footer-accent);
   outline-offset: 3px;
