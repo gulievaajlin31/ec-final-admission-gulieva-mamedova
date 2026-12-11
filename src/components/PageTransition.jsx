@@ -6,20 +6,19 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import WalkerScene from './WalkingStudent';
+import { useLanguage } from '../i18n/LanguageContext';
 import './PageTransition.css';
 
-// Подписи на занавесе для разных страниц
-const captions = {
-  '/': 'Возвращаемся на главную…',
-  '/how-to-apply': 'Шаг за шагом — к поступлению…',
-};
-
+// Подпись на занавесе зависит от страницы: ключи curtain./, curtain./how-to-apply в ui.js
 function WalkerCurtain({ pathname }) {
+  const { t } = useLanguage();
+  const key = `curtain.${pathname}`;
+  const caption = t(key);
   return (
     <div className="curtain" aria-hidden="true">
       <div className="curtain__content">
         <WalkerScene variant="transition" className="curtain__scene" />
-        <p className="curtain__caption">{captions[pathname] ?? 'Ищем дорогу…'}</p>
+        <p className="curtain__caption">{caption === key ? t('curtain.default') : caption}</p>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 // src/pages/Home.jsx
 // Главная страница приёмной комиссии E | C.
-// Все тексты и даты берутся из src/data/homeData.js.
+// Все тексты и даты берутся из src/data/homeData.js,
+// строки интерфейса — из src/i18n/ui.js (на текущем языке через useLanguage).
 import {
   ArrowRight,
   BadgePercent,
@@ -28,6 +29,7 @@ import {
   steps,
 } from '../data/homeData';
 import { contacts } from '../data/footerData';
+import { useLanguage } from '../i18n/LanguageContext';
 import './Home.css';
 
 // Строка iconName из данных → компонент lucide-react
@@ -56,15 +58,6 @@ function startOfToday() {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
-// '2027-03-01' → '1 марта 2027'
-function formatDate(value) {
-  return parseDate(value).toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
-
 // Этап прошёл / идёт сейчас / скоро
 function getStageState(item, today) {
   const start = parseDate(item.date);
@@ -78,21 +71,6 @@ function getStageState(item, today) {
 function getDaysLeft(value, today) {
   return Math.max(0, Math.ceil((parseDate(value) - today) / DAY_MS));
 }
-
-// 1 день, 2 дня, 5 дней
-function pluralDays(n) {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'день';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'дня';
-  return 'дней';
-}
-
-const stageLabels = {
-  past: 'Завершён',
-  current: 'Идёт сейчас',
-  upcoming: 'Скоро',
-};
 
 // ---------- Маленькие компоненты, получающие данные через props ----------
 
@@ -115,6 +93,7 @@ function ApplyButton({ href, label, variant = 'primary' }) {
 }
 
 function DateItem({ item, today }) {
+  const { t, tr, formatDate } = useLanguage();
   const state = getStageState(item, today);
   return (
     <li className={`timeline__item timeline__item--${state}`}>
@@ -127,43 +106,47 @@ function DateItem({ item, today }) {
             {formatDate(item.date)}
             {item.endDate && ` — ${formatDate(item.endDate)}`}
           </time>
-          <span className="timeline__state">{stageLabels[state]}</span>
+          <span className="timeline__state">{t(`home.stage.${state}`)}</span>
         </div>
-        <h3 className="timeline__title">{item.title}</h3>
-        {item.note && <p className="timeline__note">{item.note}</p>}
+        <h3 className="timeline__title">{tr(item.title)}</h3>
+        {item.note && <p className="timeline__note">{tr(item.note)}</p>}
       </div>
     </li>
   );
 }
 
 function ProgramCard({ program }) {
+  const { t, tr } = useLanguage();
   const Icon = icons[program.iconName];
   return (
     <article className="program-card">
       {program.popular && (
         <span className="program-card__badge">
-          <Flame size={14} aria-hidden="true" /> Популярное
+          <Flame size={14} aria-hidden="true" /> {t('home.popular')}
         </span>
       )}
       <span className="program-card__icon" aria-hidden="true">
         {Icon && <Icon size={26} />}
       </span>
       <h3 className="program-card__title">{program.title}</h3>
-      <p className="program-card__text">{program.description}</p>
+      <p className="program-card__text">{tr(program.description)}</p>
 
       <ul className="program-card__tags">
-        {program.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
+        {program.tags.map((tag, index) => (
+          <li key={index}>{tr(tag)}</li>
         ))}
       </ul>
 
       <p className="program-card__meta">
         <Clock size={16} aria-hidden="true" />
-        {program.duration} · {program.base}
+        <span>
+          {tr(program.duration)} · {tr(program.base)}
+        </span>
       </p>
 
       <a href={program.href} className="program-card__link">
-        Подробнее <span className="visually-hidden">о направлении {program.title}</span>
+        {t('home.more')}{' '}
+        <span className="visually-hidden">{t('home.moreAbout', { title: program.title })}</span>
         <ArrowRight size={18} aria-hidden="true" />
       </a>
     </article>
@@ -173,6 +156,7 @@ function ProgramCard({ program }) {
 // ---------- Страница ----------
 
 export default function Home() {
+  const { t, tr, tp, formatDate } = useLanguage();
   const today = startOfToday();
   const daysLeft = getDaysLeft(admissionStatus.deadline, today);
   const isOpen = admissionStatus.status === 'open';
@@ -185,58 +169,56 @@ export default function Home() {
           <div className="hero__content">
             <StatusBadge
               status={admissionStatus.status}
-              label={`${admissionStatus.label} · ${admissionStatus.year}`}
+              label={`${tr(admissionStatus.label)} · ${admissionStatus.year}`}
             />
 
             <h1 id="hero-title" className="hero__title">
-              {hero.title} <span className="hero__highlight">{hero.highlight}</span>
+              {tr(hero.title)} <span className="hero__highlight">{tr(hero.highlight)}</span>
             </h1>
-            <p className="hero__subtitle">{hero.subtitle}</p>
+            <p className="hero__subtitle">{tr(hero.subtitle)}</p>
 
             <div className="hero__actions" id="apply">
-              <ApplyButton href={hero.primaryCta.href} label={hero.primaryCta.label} />
+              <ApplyButton href={hero.primaryCta.href} label={tr(hero.primaryCta.label)} />
               <ApplyButton
                 href={hero.secondaryCta.href}
-                label={hero.secondaryCta.label}
+                label={tr(hero.secondaryCta.label)}
                 variant="secondary"
               />
             </div>
 
             <a href={`tel:${contacts.phone}`} className="hero__call">
               <Phone size={16} aria-hidden="true" />
-              Есть вопросы? Позвоните: {contacts.phoneDisplay}
+              <span>{t('home.call', { phone: contacts.phoneDisplay })}</span>
             </a>
           </div>
 
           {/* Карточка с дедлайном — создаёт ощущение «не упусти» */}
-          <aside className="status-card" aria-label="Статус приёма">
-            <p className="status-card__label">
-              {isOpen ? 'До окончания приёма' : 'Статус приёма'}
-            </p>
+          <aside className="status-card" aria-label={t('home.statusAria')}>
+            <p className="status-card__label">{isOpen ? t('home.untilEnd') : t('home.status')}</p>
             {isOpen ? (
               <p className="status-card__days">
-                {daysLeft} <span>{pluralDays(daysLeft)}</span>
+                {daysLeft} <span>{tp('unit.days', daysLeft)}</span>
               </p>
             ) : (
               <p className="status-card__days status-card__days--text">
-                {admissionStatus.label}
+                {tr(admissionStatus.label)}
               </p>
             )}
             <p className="status-card__deadline">
-              Последний день подачи: <strong>{formatDate(admissionStatus.deadline)}</strong>
+              {t('home.lastDay')} <strong>{formatDate(admissionStatus.deadline)}</strong>
             </p>
             <p className="status-card__seats">
-              Осталось мест: <strong>{admissionStatus.seatsLeft}</strong>
+              {t('home.seats')} <strong>{admissionStatus.seatsLeft}</strong>
             </p>
-            <p className="status-card__desc">{admissionStatus.description}</p>
+            <p className="status-card__desc">{tr(admissionStatus.description)}</p>
           </aside>
         </div>
 
         <ul className="home__container stats">
           {stats.map((stat) => (
             <li key={stat.id} className="stats__item">
-              <span className="stats__value">{stat.value}</span>
-              <span className="stats__label">{stat.label}</span>
+              <span className="stats__value">{tr(stat.value)}</span>
+              <span className="stats__label">{tr(stat.label)}</span>
             </li>
           ))}
         </ul>
@@ -246,10 +228,10 @@ export default function Home() {
       <section className="home__section" id="programs" aria-labelledby="programs-title">
         <div className="home__container">
           <header className="section-head">
-            <h2 id="programs-title" className="section-head__title">Направления обучения</h2>
-            <p className="section-head__text">
-              Пять востребованных профессий — выберите ту, что откликается вам.
-            </p>
+            <h2 id="programs-title" className="section-head__title">
+              {t('home.programsTitle')}
+            </h2>
+            <p className="section-head__text">{t('home.programsText')}</p>
           </header>
 
           <div className="programs-grid">
@@ -264,7 +246,9 @@ export default function Home() {
       <section className="home__section home__section--tinted" aria-labelledby="benefits-title">
         <div className="home__container">
           <header className="section-head">
-            <h2 id="benefits-title" className="section-head__title">Почему выбирают E | C</h2>
+            <h2 id="benefits-title" className="section-head__title">
+              {t('home.benefitsTitle')}
+            </h2>
           </header>
 
           <ul className="benefits">
@@ -275,21 +259,21 @@ export default function Home() {
                   <span className="benefit__icon" aria-hidden="true">
                     {Icon && <Icon size={24} />}
                   </span>
-                  <h3 className="benefit__title">{benefit.title}</h3>
-                  <p className="benefit__text">{benefit.text}</p>
+                  <h3 className="benefit__title">{tr(benefit.title)}</h3>
+                  <p className="benefit__text">{tr(benefit.text)}</p>
                 </li>
               );
             })}
           </ul>
 
           {/* Наглядная полоска 70 / 30 */}
-          <div className="ratio" aria-label="Соотношение практики и теории: 70 на 30">
-            <div className="ratio__bar">
+          <div className="ratio" role="img" aria-label={t('home.ratioAria')}>
+            <div className="ratio__bar" aria-hidden="true">
               <span className="ratio__practice" style={{ width: '70%' }}>
-                70% практика
+                {t('home.ratioPractice')}
               </span>
               <span className="ratio__theory" style={{ width: '30%' }}>
-                30% теория
+                {t('home.ratioTheory')}
               </span>
             </div>
           </div>
@@ -300,10 +284,10 @@ export default function Home() {
       <section className="home__section" id="dates" aria-labelledby="dates-title">
         <div className="home__container">
           <header className="section-head">
-            <h2 id="dates-title" className="section-head__title">Ключевые даты приёма</h2>
-            <p className="section-head__text">
-              Отмечайте в календаре — подать заявку раньше выгоднее.
-            </p>
+            <h2 id="dates-title" className="section-head__title">
+              {t('home.datesTitle')}
+            </h2>
+            <p className="section-head__text">{t('home.datesText')}</p>
           </header>
 
           <ol className="timeline">
@@ -318,15 +302,17 @@ export default function Home() {
       <section className="home__section home__section--tinted" aria-labelledby="steps-title">
         <div className="home__container">
           <header className="section-head">
-            <h2 id="steps-title" className="section-head__title">Как поступить за 4 шага</h2>
+            <h2 id="steps-title" className="section-head__title">
+              {t('home.stepsTitle')}
+            </h2>
           </header>
 
           <ol className="steps">
             {steps.map((step, index) => (
               <li key={step.id} className="step">
                 <span className="step__num">{index + 1}</span>
-                <h3 className="step__title">{step.title}</h3>
-                <p className="step__text">{step.text}</p>
+                <h3 className="step__title">{tr(step.title)}</h3>
+                <p className="step__text">{tr(step.text)}</p>
               </li>
             ))}
           </ol>
@@ -339,13 +325,17 @@ export default function Home() {
           <div className="cta-banner">
             <div>
               <h2 id="cta-title" className="cta-banner__title">
-                Гранты до 100% — успейте подать заявку
+                {t('home.ctaTitle')}
               </h2>
               <p className="cta-banner__text">
-                Осталось {daysLeft} {pluralDays(daysLeft)}. Заявка ни к чему не обязывает.
+                {t('home.ctaText', { n: daysLeft, days: tp('unit.days', daysLeft) })}
               </p>
             </div>
-            <ApplyButton href={hero.primaryCta.href} label={hero.primaryCta.label} variant="light" />
+            <ApplyButton
+              href={hero.primaryCta.href}
+              label={tr(hero.primaryCta.label)}
+              variant="light"
+            />
           </div>
         </div>
       </section>

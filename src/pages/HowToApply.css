@@ -4,8 +4,9 @@
    Все классы начинаются с hta- (How To Apply), чтобы не пересекаться с Home.css. */
 
 .hta {
-  --hta-ink: #0f1a33;
-  --hta-navy: #13204a;
+  --hta-heading: #0f1a33; /* заголовки и тёмный текст */
+  --hta-panel: #0f1a33; /* тёмные плашки: сроки, стоимость, бейдж */
+  --hta-path: #13204a; /* пунктирная тропинка маршрута */
   --hta-crimson: #9b1b3d;
   --hta-crimson-hover: #7f1532;
   --hta-blue: #3b6fd8;
@@ -13,7 +14,18 @@
   --hta-muted: #5b6776;
   --hta-border: #e3e8ef;
   --hta-bg: #ffffff;
+  --hta-surface: #ffffff; /* фон карточек */
+  --hta-hero-top: #ffffff;
   --hta-tint: #f4f6fb;
+  --hta-hover: #fafbfe;
+  --hta-track: #dfe5f1;
+  --hta-chip-bg: #eaf0fb;
+  --hta-chip-text: #13204a;
+  --hta-tip-bg: #fbf3f5;
+  --hta-tip-text: #5c2335;
+  --hta-pin-bg: #f2dde3;
+  --hta-success: #15803d;
+  --hta-scene-bg: linear-gradient(180deg, #e7eefb 0%, #ffffff 75%);
   --hta-radius: 20px;
 
   /* Цвет номера шага: от тёмно-синего к светлому, как на маршруте */
@@ -27,7 +39,45 @@
   text-align: left;
   font-size: 16px;
   line-height: 1.5;
-  overflow-x: clip;
+  overflow-x: clip; /* шаги «выезжают» сбоку при появлении — не даём им создать скролл */
+}
+
+/* ---------- Тёмная тема ---------- */
+:root[data-theme='dark'] .hta {
+  --hta-heading: #eef2fb;
+  --hta-panel: #16213d;
+  --hta-path: #8eaae0;
+  --hta-crimson: #d64a70;
+  --hta-crimson-hover: #c13a60;
+  --hta-blue: #7aa2ff;
+  --hta-text: #e8edf7;
+  --hta-muted: #a3aec2;
+  --hta-border: #243049;
+  --hta-bg: #0b1220;
+  --hta-surface: #121b2e;
+  --hta-hero-top: #0b1220;
+  --hta-tint: #0f1729;
+  --hta-hover: #16213a;
+  --hta-track: #243049;
+  --hta-chip-bg: rgba(122, 162, 255, 0.14);
+  --hta-chip-text: #b9ccf5;
+  --hta-tip-bg: rgba(214, 74, 112, 0.12);
+  --hta-tip-text: #f3c4d1;
+  --hta-pin-bg: rgba(214, 74, 112, 0.22);
+  --hta-success: #4ade80;
+  /* «Вечерняя» сцена с абитуриентом вместо дневной */
+  --hta-scene-bg: linear-gradient(180deg, #1c2c55 0%, #121b2e 80%);
+
+  --hta-tone-1: #3356a8;
+  --hta-tone-2: #4a6cc0;
+  --hta-tone-3: #6787c4;
+  --hta-tone-4: #8eaae0;
+}
+
+:root[data-theme='dark'] .hta-hero {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(59, 111, 216, 0.22), transparent 45%),
+    linear-gradient(180deg, var(--hta-hero-top) 0%, var(--hta-tint) 100%);
 }
 
 .hta *,
@@ -97,7 +147,7 @@
   font-size: 28px;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--hta-ink);
+  color: var(--hta-heading);
 }
 
 .hta-section-text {
@@ -149,13 +199,13 @@
 }
 
 .hta-btn--ghost {
-  color: var(--hta-ink);
+  color: var(--hta-heading);
   border: 2px solid var(--hta-border);
-  background: #fff;
+  background: var(--hta-surface);
 }
 
 .hta-btn--ghost:hover {
-  border-color: var(--hta-ink);
+  border-color: var(--hta-heading);
 }
 
 .hta-btn--light {
@@ -173,7 +223,7 @@
   padding: 32px 0 40px;
   background:
     radial-gradient(circle at 85% 10%, rgba(59, 111, 216, 0.12), transparent 45%),
-    linear-gradient(180deg, #ffffff 0%, var(--hta-tint) 100%);
+    linear-gradient(180deg, var(--hta-hero-top) 0%, var(--hta-tint) 100%);
 }
 
 .hta-hero__inner {
@@ -190,7 +240,7 @@
   font-size: 40px;
   font-weight: 900;
   line-height: 1.05;
-  color: var(--hta-ink);
+  color: var(--hta-heading);
 }
 
 .hta-hero__line {
@@ -227,7 +277,7 @@
   position: relative;
   padding: 16px 12px 8px;
   border-radius: var(--hta-radius);
-  background: linear-gradient(180deg, #e7eefb 0%, #ffffff 75%);
+  background: var(--hta-scene-bg);
   border: 1px solid var(--hta-border);
   box-shadow: 0 20px 40px rgba(19, 32, 74, 0.08);
   animation: hta-pop 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -241,7 +291,7 @@
   justify-items: center;
   padding: 8px 14px;
   border-radius: 14px;
-  background: var(--hta-ink);
+  background: var(--hta-panel);
   color: #fff;
   font-size: 13px;
   line-height: 1.1;
@@ -302,7 +352,7 @@
   position: relative;
   padding: 24px 16px 28px;
   border-radius: var(--hta-radius);
-  background: #fff;
+  background: var(--hta-surface);
   border: 1px solid var(--hta-border);
 }
 
@@ -321,7 +371,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f2dde3;
+  background: var(--hta-pin-bg);
 }
 
 .hta-map__pin::before {
@@ -393,7 +443,7 @@
   top: 0;
   left: calc(var(--num) / 2 - 1.5px);
   height: var(--gap-top);
-  border-left: 3px dotted var(--hta-navy);
+  border-left: 3px dotted var(--hta-path);
 }
 
 /* Вертикальный пунктир под кружком — до конца шага */
@@ -403,7 +453,7 @@
   top: calc(var(--gap-top) + var(--num));
   bottom: 0;
   left: calc(var(--num) / 2 - 1.5px);
-  border-left: 3px dotted var(--hta-navy);
+  border-left: 3px dotted var(--hta-path);
 }
 
 .hta-step--right::after {
@@ -432,7 +482,7 @@
   color: #fff;
   font-size: 24px;
   font-weight: 900;
-  border: 5px solid #fff;
+  border: 5px solid var(--hta-surface);
   box-shadow: 0 6px 18px rgba(19, 32, 74, 0.25);
   transition: transform 0.3s ease;
 }
@@ -454,7 +504,7 @@
 
 .hta-step__path path {
   fill: none;
-  stroke: var(--hta-navy);
+  stroke: var(--hta-path);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 1 9;
@@ -491,8 +541,8 @@
 .hta-step__day {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #eaf0fb;
-  color: var(--hta-navy);
+  background: var(--hta-chip-bg);
+  color: var(--hta-chip-text);
   font-size: 12px;
   font-weight: 700;
 }
@@ -506,7 +556,7 @@
   font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
-  color: var(--hta-ink);
+  color: var(--hta-heading);
 }
 
 .hta-step__text {
@@ -520,8 +570,8 @@
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #fbf3f5;
-  color: #5c2335;
+  background: var(--hta-tip-bg);
+  color: var(--hta-tip-text);
   font-size: 14px;
   text-align: left;
 }
@@ -557,7 +607,7 @@
   flex-shrink: 0;
   width: 4px;
   height: 56px;
-  background: var(--hta-ink);
+  background: var(--hta-heading);
   border-radius: 2px;
 }
 
@@ -577,7 +627,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--hta-ink);
+  background: var(--hta-heading);
 }
 
 .hta-map__flag span {
@@ -614,14 +664,14 @@
   display: block;
   font-size: 20px;
   font-weight: 900;
-  color: var(--hta-ink);
+  color: var(--hta-heading);
 }
 
 /* Сроки рассмотрения */
 .hta-terms {
   padding: 24px;
   border-radius: var(--hta-radius);
-  background: var(--hta-ink);
+  background: var(--hta-panel);
   color: #fff;
 }
 
@@ -706,14 +756,14 @@
 }
 
 .hta-progress__row strong {
-  color: var(--hta-ink);
+  color: var(--hta-heading);
 }
 
 .hta-progress__bar {
   height: 10px;
   margin-top: 10px;
   border-radius: 999px;
-  background: #dfe5f1;
+  background: var(--hta-track);
   overflow: hidden;
 }
 
@@ -734,8 +784,42 @@
   color: var(--hta-muted);
 }
 
+.hta-progress__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.hta-progress__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--hta-border);
+  border-radius: 999px;
+  background: var(--hta-surface);
+  color: var(--hta-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hta-progress__reset:hover {
+  color: var(--hta-crimson);
+  border-color: currentColor;
+}
+
+.hta-progress__reset:focus-visible {
+  outline: 3px solid var(--hta-blue);
+  outline-offset: 2px;
+}
+
 .hta-progress__msg.is-done {
-  color: #15803d;
+  color: var(--hta-success);
   font-weight: 700;
   animation: hta-pop 0.5s ease both;
 }
@@ -764,7 +848,7 @@
 }
 
 .hta-doc:hover {
-  background: #fafbfe;
+  background: var(--hta-hover);
 }
 
 .hta-doc:focus-visible {
@@ -806,7 +890,7 @@
 /* ================= Стоимость ================= */
 .hta-price {
   padding: 56px 0;
-  background: var(--hta-ink);
+  background: var(--hta-panel);
   color: #fff;
   scroll-margin-top: 64px;
 }
@@ -922,7 +1006,7 @@
 
 .hta-faq__item {
   border-radius: 14px;
-  background: #fff;
+  background: var(--hta-surface);
   border: 1px solid var(--hta-border);
 }
 
@@ -933,7 +1017,7 @@
   gap: 12px;
   padding: 18px;
   font-weight: 700;
-  color: var(--hta-ink);
+  color: var(--hta-heading);
   cursor: pointer;
   list-style: none;
 }

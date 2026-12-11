@@ -3,10 +3,12 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, Footprints } from 'lucide-react';
 import WalkerScene from '../components/WalkingStudent';
+import { useLanguage } from '../i18n/LanguageContext';
 import './NotFound.css';
 
 export default function NotFound() {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
 
   return (
     <main className="nf" id="top">
@@ -17,20 +19,19 @@ export default function NotFound() {
 
         <WalkerScene variant="lost" className="nf__scene" />
 
-        <h1 className="nf__title">Кажется, вы свернули не туда</h1>
+        <h1 className="nf__title">{t('nf.title')}</h1>
         <p className="nf__text">
-          Страницы <code className="nf__path">{pathname}</code> нет. Зато путь к поступлению
-          по-прежнему открыт.
+          {t('nf.text', { path: <code className="nf__path">{pathname}</code> })}
         </p>
 
         <div className="nf__actions">
           <Link to="/" className="nf__btn nf__btn--primary">
             <ArrowLeft size={20} aria-hidden="true" />
-            Вернуться на главную
+            {t('nf.home')}
           </Link>
           <Link to="/how-to-apply" className="nf__btn nf__btn--ghost">
             <Footprints size={18} aria-hidden="true" />
-            Как поступить
+            {t('nf.howTo')}
           </Link>
         </div>
       </div>

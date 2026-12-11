@@ -16,6 +16,14 @@
   scroll-margin-top: 64px;
 }
 
+/* Тёмная тема: подвал и так тёмный — делаем его чуть глубже фона страницы
+   и отделяем линией, чтобы он не сливался с последней секцией */
+:root[data-theme='dark'] .footer {
+  --footer-bg: #060b16;
+  --footer-border: rgba(148, 163, 184, 0.16);
+  border-top: 1px solid var(--footer-border);
+}
+
 .footer *,
 .footer *::before,
 .footer *::after {
@@ -146,6 +154,7 @@ a.footer__contact-link:hover {
 /* ---------- Соцсети ---------- */
 .footer__socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 20px 0 0;
   padding: 0;

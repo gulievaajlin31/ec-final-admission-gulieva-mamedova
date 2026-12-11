@@ -15,6 +15,7 @@ import {
 import { Link, NavLink } from 'react-router-dom';
 import { collegeInfo, navigation, applyButton, isPageLink } from '../data/navigation';
 import { contacts, socials, footerText } from '../data/footerData';
+import { useLanguage } from '../i18n/LanguageContext';
 import './Footer.css';
 
 const socialIcons = { Camera, Send, MessageCircle };
@@ -46,6 +47,7 @@ function ContactItem({ icon: Icon, href, children, external = false }) {
 }
 
 export default function Footer() {
+  const { t, tr } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -58,21 +60,21 @@ export default function Footer() {
               <GraduationCap size={22} aria-hidden="true" />
             </span>
             <span className="footer__logo-text">
-              <span className="footer__logo-name">{collegeInfo.name}</span>
-              <span className="footer__logo-sub">{collegeInfo.subtitle}</span>
+              <span className="footer__logo-name">{tr(collegeInfo.name)}</span>
+              <span className="footer__logo-sub">{tr(collegeInfo.subtitle)}</span>
             </span>
           </Link>
-          <p className="footer__about">{footerText.about}</p>
+          <p className="footer__about">{tr(footerText.about)}</p>
 
           <Link to={applyButton.to} className="footer__cta">
-            {applyButton.label}
+            {tr(applyButton.label)}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
 
         {/* ---------- Навигация ---------- */}
-        <nav className="footer__col" aria-label="Навигация в подвале">
-          <h2 className="footer__heading">Абитуриенту</h2>
+        <nav className="footer__col" aria-label={t('footer.nav')}>
+          <h2 className="footer__heading">{t('footer.applicants')}</h2>
           <ul className="footer__list">
             {navigation.map((item) => (
               <li key={item.id}>
@@ -84,11 +86,11 @@ export default function Footer() {
                       `footer__link ${isActive ? 'footer__link--active' : ''}`
                     }
                   >
-                    {item.label}
+                    {tr(item.label)}
                   </NavLink>
                 ) : (
                   <Link to={item.to} className="footer__link">
-                    {item.label}
+                    {tr(item.label)}
                   </Link>
                 )}
               </li>
@@ -98,21 +100,21 @@ export default function Footer() {
 
         {/* ---------- Контакты ---------- */}
         <div className="footer__col">
-          <h2 className="footer__heading">Приёмная комиссия</h2>
+          <h2 className="footer__heading">{t('footer.office')}</h2>
           <ul className="footer__list">
             <ContactItem icon={Phone} href={`tel:${contacts.phone}`}>
               {contacts.phoneDisplay}
             </ContactItem>
             <ContactItem icon={MessageCircle} href={contacts.whatsapp} external>
-              Написать в WhatsApp
+              {t('footer.whatsapp')}
             </ContactItem>
             <ContactItem icon={Mail} href={`mailto:${contacts.email}`}>
               {contacts.email}
             </ContactItem>
             <ContactItem icon={MapPin} href={contacts.mapUrl} external>
-              {contacts.address}
+              {tr(contacts.address)}
             </ContactItem>
-            <ContactItem icon={Clock}>{contacts.workHours}</ContactItem>
+            <ContactItem icon={Clock}>{tr(contacts.workHours)}</ContactItem>
           </ul>
 
           <ul className="footer__socials">
@@ -139,10 +141,10 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <p>
-          © {year} {collegeInfo.name}. Все права защищены.
+          © {year} {tr(collegeInfo.name)}. {t('footer.rights')}
         </p>
         <a href="#top" className="footer__top-link">
-          Наверх <ArrowUp size={16} aria-hidden="true" />
+          {t('footer.top')} <ArrowUp size={16} aria-hidden="true" />
         </a>
       </div>
     </footer>

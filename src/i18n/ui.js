@@ -1,0 +1,257 @@
+// src/i18n/ui.js
+// Строки интерфейса (кнопки, заголовки, подписи) на трёх языках.
+// Тексты контента (направления, даты, FAQ) лежат в src/data/* в виде { ru, ky, en }.
+//
+// {name} — место для подстановки: t('home.call', { phone: '+996…' })
+// Объекты с ключами one / few / many / other — формы слова для tp('unit.days', n).
+// ky — кыргызский. Переводы стоит показать носителю языка перед публикацией.
+
+const ru = {
+  'meta.title': 'Приёмная комиссия — Инженерный колледж E|C',
+
+  // Шапка
+  'header.nav': 'Основная навигация',
+  'header.openMenu': 'Открыть меню',
+  'header.closeMenu': 'Закрыть меню',
+  'header.language': 'Язык сайта',
+  'header.toDark': 'Включить тёмную тему',
+  'header.toLight': 'Включить светлую тему',
+  'header.skip': 'Перейти к содержимому',
+
+  // Подвал
+  'footer.nav': 'Навигация в подвале',
+  'footer.applicants': 'Абитуриенту',
+  'footer.office': 'Приёмная комиссия',
+  'footer.whatsapp': 'Написать в WhatsApp',
+  'footer.rights': 'Все права защищены.',
+  'footer.top': 'Наверх',
+
+  // Общие
+  'unit.days': { one: 'день', few: 'дня', many: 'дней', other: 'дня' },
+  'unit.docs': { one: 'документ', few: 'документа', many: 'документов', other: 'документа' },
+
+  // Главная
+  'home.statusAria': 'Статус приёма',
+  'home.untilEnd': 'До окончания приёма',
+  'home.status': 'Статус приёма',
+  'home.lastDay': 'Последний день подачи:',
+  'home.seats': 'Осталось мест:',
+  'home.call': 'Есть вопросы? Позвоните: {phone}',
+  'home.popular': 'Популярное',
+  'home.more': 'Подробнее',
+  'home.moreAbout': 'о направлении {title}',
+  'home.programsTitle': 'Направления обучения',
+  'home.programsText': 'Пять востребованных профессий — выберите ту, что откликается вам.',
+  'home.benefitsTitle': 'Почему выбирают E | C',
+  'home.ratioAria': 'Соотношение практики и теории: 70 на 30',
+  'home.ratioPractice': '70% практика',
+  'home.ratioTheory': '30% теория',
+  'home.datesTitle': 'Ключевые даты приёма',
+  'home.datesText': 'Отмечайте в календаре — подать заявку раньше выгоднее.',
+  'home.stage.past': 'Завершён',
+  'home.stage.current': 'Идёт сейчас',
+  'home.stage.upcoming': 'Скоро',
+  'home.stepsTitle': 'Как поступить за 4 шага',
+  'home.ctaTitle': 'Гранты до 100% — успейте подать заявку',
+  'home.ctaText': 'Осталось {n} {days}. Заявка ни к чему не обязывает.',
+
+  // Как поступить
+  'hta.seeRoute': 'Смотреть маршрут',
+  'hta.untilDecision': 'до решения',
+  'hta.routeEyebrow': 'Маршрут абитуриента',
+  'hta.routeTitle': 'Как поступить: шаг за шагом',
+  'hta.youAreHere': 'Вы здесь',
+  'hta.step': 'Шаг {n}. ',
+  'hta.terms': 'Сроки рассмотрения',
+  'hta.docsEyebrow': 'Необходимые документы',
+  'hta.docsTitle': 'Соберите папку и отметьте готовое',
+  'hta.docsText':
+    'Нажимайте на документ, чтобы отметить его. Отметки сохраняются только в вашем браузере.',
+  'hta.collected': 'Собрано {done} из {total}',
+  'hta.collectedAria': 'Сколько документов собрано',
+  'hta.allDone': 'Всё готово! Можно нести в приёмную комиссию.',
+  'hta.left': 'Осталось {n} {docs}',
+  'hta.reset': 'Сбросить отметки',
+  'hta.about': 'О колледже',
+  'hta.faqTitle': 'У тебя вопросы?',
+  'hta.ctaTitle': 'Первый шаг займёт 10 минут',
+  'hta.ctaText': 'Заявка ни к чему не обязывает: просто познакомимся и расскажем, что дальше.',
+
+  // 404
+  'nf.title': 'Кажется, вы свернули не туда',
+  'nf.text': 'Страницы {path} нет. Зато путь к поступлению по-прежнему открыт.',
+  'nf.home': 'Вернуться на главную',
+  'nf.howTo': 'Как поступить',
+
+  // Анимации
+  'scene.walk': 'Абитуриент с рюкзаком шагает к колледжу',
+  'scene.lost': 'Абитуриент растерянно ходит у указателя',
+  'scene.there': 'Туда?',
+  'scene.here': 'Сюда?',
+  'curtain./': 'Возвращаемся на главную…',
+  'curtain./how-to-apply': 'Шаг за шагом — к поступлению…',
+  'curtain.default': 'Ищем дорогу…',
+};
+
+const ky = {
+  'meta.title': 'Кабыл алуу комиссиясы — E|C инженердик колледжи',
+
+  'header.nav': 'Негизги навигация',
+  'header.openMenu': 'Менюну ачуу',
+  'header.closeMenu': 'Менюну жабуу',
+  'header.language': 'Сайттын тили',
+  'header.toDark': 'Караңгы теманы күйгүзүү',
+  'header.toLight': 'Жарык теманы күйгүзүү',
+  'header.skip': 'Мазмунга өтүү',
+
+  'footer.nav': 'Төмөнкү навигация',
+  'footer.applicants': 'Абитуриентке',
+  'footer.office': 'Кабыл алуу комиссиясы',
+  'footer.whatsapp': 'WhatsApp аркылуу жазуу',
+  'footer.rights': 'Бардык укуктар корголгон.',
+  'footer.top': 'Өйдө',
+
+  'unit.days': { other: 'күн' },
+  'unit.docs': { other: 'документ' },
+
+  'home.statusAria': 'Кабыл алуунун абалы',
+  'home.untilEnd': 'Кабыл алуу бүткөнгө чейин',
+  'home.status': 'Кабыл алуунун абалы',
+  'home.lastDay': 'Арыз берүүнүн акыркы күнү:',
+  'home.seats': 'Калган орундар:',
+  'home.call': 'Суроолоруңуз барбы? Чалыңыз: {phone}',
+  'home.popular': 'Популярдуу',
+  'home.more': 'Кененирээк',
+  'home.moreAbout': '{title} багыты жөнүндө',
+  'home.programsTitle': 'Окуу багыттары',
+  'home.programsText': 'Суроо-талапка ээ беш кесип — өзүңүзгө жакканын тандаңыз.',
+  'home.benefitsTitle': 'Эмне үчүн E | C тандашат',
+  'home.ratioAria': 'Практика менен теориянын катышы: 70ке 30',
+  'home.ratioPractice': '70% практика',
+  'home.ratioTheory': '30% теория',
+  'home.datesTitle': 'Кабыл алуунун негизги даталары',
+  'home.datesText': 'Календарга белгилеп коюңуз — арызды эрте берүү пайдалуураак.',
+  'home.stage.past': 'Аяктады',
+  'home.stage.current': 'Азыр жүрүүдө',
+  'home.stage.upcoming': 'Жакында',
+  'home.stepsTitle': '4 кадамда кантип тапшыруу керек',
+  'home.ctaTitle': '100% чейин гранттар — арыз берүүгө үлгүрүңүз',
+  'home.ctaText': '{n} {days} калды. Арыз сизди эч нерсеге милдеттендирбейт.',
+
+  'hta.seeRoute': 'Жолду көрүү',
+  'hta.untilDecision': 'чечимге чейин',
+  'hta.routeEyebrow': 'Абитуриенттин жолу',
+  'hta.routeTitle': 'Кантип тапшыруу: кадам сайын',
+  'hta.youAreHere': 'Сиз бул жердесиз',
+  'hta.step': '{n}-кадам. ',
+  'hta.terms': 'Кароо мөөнөттөрү',
+  'hta.docsEyebrow': 'Керектүү документтер',
+  'hta.docsTitle': 'Папканы чогултуп, даярын белгилеңиз',
+  'hta.docsText':
+    'Белгилөө үчүн документти басыңыз. Белгилер сиздин браузериңизде гана сакталат.',
+  'hta.collected': 'Чогултулду: {done} / {total}',
+  'hta.collectedAria': 'Канча документ чогултулду',
+  'hta.allDone': 'Баары даяр! Кабыл алуу комиссиясына алып барсаңыз болот.',
+  'hta.left': 'Дагы {n} {docs} калды',
+  'hta.reset': 'Белгилерди тазалоо',
+  'hta.about': 'Колледж жөнүндө',
+  'hta.faqTitle': 'Суроолоруң барбы?',
+  'hta.ctaTitle': 'Биринчи кадам 10 мүнөт гана алат',
+  'hta.ctaText':
+    'Арыз сизди эч нерсеге милдеттендирбейт: жөн гана таанышып, андан аркысын айтып беребиз.',
+
+  'nf.title': 'Туура эмес жакка бурулуп кеттиңиз окшойт',
+  'nf.text': '{path} барагы жок. Бирок окууга кирүү жолу дагы эле ачык.',
+  'nf.home': 'Башкы бетке кайтуу',
+  'nf.howTo': 'Кантип тапшыруу',
+
+  'scene.walk': 'Рюкзак көтөргөн абитуриент колледжге бара жатат',
+  'scene.lost': 'Абитуриент көрсөткүчтүн жанында адашып жүрөт',
+  'scene.there': 'Ары?',
+  'scene.here': 'Бери?',
+  'curtain./': 'Башкы бетке кайтып жатабыз…',
+  'curtain./how-to-apply': 'Кадам сайын — окууга кирүүгө…',
+  'curtain.default': 'Жол издеп жатабыз…',
+};
+
+const en = {
+  'meta.title': 'Admissions — E|C Engineering College',
+
+  'header.nav': 'Main navigation',
+  'header.openMenu': 'Open menu',
+  'header.closeMenu': 'Close menu',
+  'header.language': 'Site language',
+  'header.toDark': 'Switch to dark theme',
+  'header.toLight': 'Switch to light theme',
+  'header.skip': 'Skip to content',
+
+  'footer.nav': 'Footer navigation',
+  'footer.applicants': 'For applicants',
+  'footer.office': 'Admissions Office',
+  'footer.whatsapp': 'Message us on WhatsApp',
+  'footer.rights': 'All rights reserved.',
+  'footer.top': 'Back to top',
+
+  'unit.days': { one: 'day', other: 'days' },
+  'unit.docs': { one: 'document', other: 'documents' },
+
+  'home.statusAria': 'Admission status',
+  'home.untilEnd': 'Until admissions close',
+  'home.status': 'Admission status',
+  'home.lastDay': 'Last day to apply:',
+  'home.seats': 'Seats left:',
+  'home.call': 'Questions? Call us: {phone}',
+  'home.popular': 'Popular',
+  'home.more': 'Learn more',
+  'home.moreAbout': 'about {title}',
+  'home.programsTitle': 'Study programs',
+  'home.programsText': 'Five in-demand professions — pick the one that speaks to you.',
+  'home.benefitsTitle': 'Why students choose E | C',
+  'home.ratioAria': 'Practice to theory ratio: 70 to 30',
+  'home.ratioPractice': '70% practice',
+  'home.ratioTheory': '30% theory',
+  'home.datesTitle': 'Key admission dates',
+  'home.datesText': 'Mark your calendar — applying early pays off.',
+  'home.stage.past': 'Completed',
+  'home.stage.current': 'In progress',
+  'home.stage.upcoming': 'Coming soon',
+  'home.stepsTitle': 'How to apply in 4 steps',
+  'home.ctaTitle': 'Grants up to 100% — apply in time',
+  'home.ctaText': "{n} {days} left. Applying doesn't commit you to anything.",
+
+  'hta.seeRoute': 'See the route',
+  'hta.untilDecision': 'to a decision',
+  'hta.routeEyebrow': 'Applicant route',
+  'hta.routeTitle': 'How to apply: step by step',
+  'hta.youAreHere': 'You are here',
+  'hta.step': 'Step {n}. ',
+  'hta.terms': 'Review times',
+  'hta.docsEyebrow': 'Required documents',
+  'hta.docsTitle': 'Build your folder and tick off what’s ready',
+  'hta.docsText': 'Tap a document to tick it off. Your ticks are saved only in your browser.',
+  'hta.collected': 'Collected {done} of {total}',
+  'hta.collectedAria': 'Documents collected',
+  'hta.allDone': 'All set! You can take them to the admissions office.',
+  'hta.left': '{n} {docs} left',
+  'hta.reset': 'Clear ticks',
+  'hta.about': 'About the college',
+  'hta.faqTitle': 'Got questions?',
+  'hta.ctaTitle': 'The first step takes 10 minutes',
+  'hta.ctaText':
+    'Applying doesn’t commit you to anything: we’ll get acquainted and tell you what’s next.',
+
+  'nf.title': 'Looks like you took a wrong turn',
+  'nf.text': 'The page {path} doesn’t exist. But the path to admission is still open.',
+  'nf.home': 'Back to home',
+  'nf.howTo': 'How to apply',
+
+  'scene.walk': 'An applicant with a backpack walks to the college',
+  'scene.lost': 'A lost applicant paces by a signpost',
+  'scene.there': 'There?',
+  'scene.here': 'Here?',
+  'curtain./': 'Heading back home…',
+  'curtain./how-to-apply': 'Step by step — towards admission…',
+  'curtain.default': 'Finding the way…',
+};
+
+export const ui = { ru, ky, en };

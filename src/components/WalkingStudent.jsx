@@ -7,6 +7,7 @@
 //   'loop'        идёт к колледжу по кругу, у входа получает шапку выпускника (герой страницы)
 //   'transition'  один быстрый проход (оверлей при смене страницы)
 //   'lost'        ходит туда-сюда у указателя (страница 404)
+import { useLanguage } from '../i18n/LanguageContext';
 import './WalkingStudent.css';
 
 export function StudentFigure({ withCap = false }) {
@@ -83,16 +84,17 @@ function College() {
 }
 
 function Signpost() {
+  const { t } = useLanguage();
   return (
     <g className="ws-signpost">
-      <rect x="207" y="66" width="6" height="84" rx="2" fill="#13204a" />
+      <rect className="ws-pole" x="207" y="66" width="6" height="84" rx="2" fill="#13204a" />
       <path d="M214 72 H262 L272 81 L262 90 H214 Z" fill="#3b6fd8" />
       <text x="241" y="85" textAnchor="middle" className="ws-signpost__text">
-        Туда?
+        {t('scene.there')}
       </text>
       <path d="M206 96 H158 L148 105 L158 114 H206 Z" fill="#9b1b3d" />
       <text x="179" y="109" textAnchor="middle" className="ws-signpost__text">
-        Сюда?
+        {t('scene.here')}
       </text>
       <text x="210" y="58" textAnchor="middle" className="ws-signpost__q">
         ?
@@ -102,6 +104,7 @@ function Signpost() {
 }
 
 export default function WalkerScene({ variant = 'loop', className = '' }) {
+  const { t } = useLanguage();
   const isLost = variant === 'lost';
 
   return (
@@ -111,8 +114,8 @@ export default function WalkerScene({ variant = 'loop', className = '' }) {
       role="img"
       aria-label={
         isLost
-          ? 'Абитуриент растерянно ходит у указателя'
-          : 'Абитуриент с рюкзаком шагает к колледжу'
+          ? t('scene.lost')
+          : t('scene.walk')
       }
     >
       {/* Облака */}
@@ -136,7 +139,7 @@ export default function WalkerScene({ variant = 'loop', className = '' }) {
       </g>
 
       {/* Земля и пунктирная дорожка, как на маршруте поступления */}
-      <line x1="0" y1="150" x2="420" y2="150" stroke="#d5dcea" strokeWidth="2" />
+      <line className="ws-ground" x1="0" y1="150" x2="420" y2="150" stroke="#d5dcea" strokeWidth="2" />
       <line
         className="ws-trail"
         x1="12"
