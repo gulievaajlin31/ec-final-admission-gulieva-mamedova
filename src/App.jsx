@@ -1,14 +1,34 @@
+// src/App.jsx
+// Маршрутизация сайта приёмной комиссии.
+// Header и Footer стоят вне <Routes>, поэтому видны на всех страницах,
+// а между ними React Router подставляет страницу по текущему адресу.
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import PageTransition from './components/PageTransition';
+import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
+import HowToApply from './pages/HowToApply';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
+      <ScrollManager />
       <Header />
-      <Home />
+
+      <PageTransition>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/how-to-apply" element={<HowToApply />} />
+          {/* "*" — любой адрес, который не совпал с маршрутами выше */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </PageTransition>
+
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
+
 export default App;

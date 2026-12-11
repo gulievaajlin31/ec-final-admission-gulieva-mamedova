@@ -1,0 +1,101 @@
+/* src/components/PageTransition.css — анимации смены страниц */
+
+/* Обёртка страницы растягивается, чтобы подвал оставался внизу */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: page-enter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.page > main {
+  flex: 1;
+}
+
+/* После перехода страница всплывает, когда занавес начинает уезжать */
+.page--after-curtain {
+  animation-delay: 0.75s;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Занавес с шагающим абитуриентом ---------- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: minmax(0, 520px);
+  place-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(59, 111, 216, 0.35), transparent 60%),
+    #0f1a33;
+  pointer-events: none; /* занавес никогда не блокирует клики */
+  animation: curtain 1.3s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.curtain__content {
+  min-width: 0;
+  text-align: center;
+  animation: curtain-content 1.3s ease forwards;
+}
+
+.curtain__scene {
+  padding: 16px 12px 4px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #e7eefb 0%, #ffffff 80%);
+}
+
+.curtain__caption {
+  margin: 16px 0 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@keyframes curtain {
+  0%,
+  65% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes curtain-content {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  15%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+/* Без анимаций — без занавеса и задержек */
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+
+  .page {
+    animation: none;
+  }
+}

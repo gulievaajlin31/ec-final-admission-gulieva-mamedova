@@ -1,0 +1,1154 @@
+/* src/pages/HowToApply.css
+   Mobile-first: базовые стили — для телефона (от 375px),
+   затем @media (min-width: 768px) — планшет, (min-width: 1280px) — десктоп.
+   Все классы начинаются с hta- (How To Apply), чтобы не пересекаться с Home.css. */
+
+.hta {
+  --hta-ink: #0f1a33;
+  --hta-navy: #13204a;
+  --hta-crimson: #9b1b3d;
+  --hta-crimson-hover: #7f1532;
+  --hta-blue: #3b6fd8;
+  --hta-text: #1b2430;
+  --hta-muted: #5b6776;
+  --hta-border: #e3e8ef;
+  --hta-bg: #ffffff;
+  --hta-tint: #f4f6fb;
+  --hta-radius: 20px;
+
+  /* Цвет номера шага: от тёмно-синего к светлому, как на маршруте */
+  --hta-tone-1: #1b2b5c;
+  --hta-tone-2: #34508f;
+  --hta-tone-3: #6787c4;
+  --hta-tone-4: #8eaae0;
+
+  background: var(--hta-bg);
+  color: var(--hta-text);
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.hta *,
+.hta *::before,
+.hta *::after {
+  box-sizing: border-box;
+}
+
+:where(.hta h1, .hta h2, .hta h3, .hta p) {
+  margin: 0;
+  color: inherit;
+  letter-spacing: normal;
+}
+
+:where(.hta ul, .hta ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hta .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hta-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.hta-section {
+  padding: 56px 0;
+  scroll-margin-top: 64px;
+}
+
+.hta-section--tint {
+  background: var(--hta-tint);
+}
+
+.hta-head {
+  margin-bottom: 28px;
+}
+
+.hta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hta-muted);
+}
+
+.hta-eyebrow--light {
+  color: #8fa6d8;
+}
+
+.hta-section-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--hta-ink);
+}
+
+.hta-section-text {
+  margin-top: 12px;
+  color: var(--hta-muted);
+  max-width: 56ch;
+}
+
+/* ---------- Кнопки ---------- */
+.hta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hta-btn:focus-visible {
+  outline: 3px solid var(--hta-blue);
+  outline-offset: 3px;
+}
+
+.hta-btn__arrow {
+  transition: transform 0.2s ease;
+}
+
+.hta-btn:hover .hta-btn__arrow {
+  transform: translateX(4px);
+}
+
+.hta-btn--primary {
+  background: var(--hta-crimson);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(155, 27, 61, 0.3);
+}
+
+.hta-btn--primary:hover {
+  background: var(--hta-crimson-hover);
+  transform: translateY(-2px);
+}
+
+.hta-btn--ghost {
+  color: var(--hta-ink);
+  border: 2px solid var(--hta-border);
+  background: #fff;
+}
+
+.hta-btn--ghost:hover {
+  border-color: var(--hta-ink);
+}
+
+.hta-btn--light {
+  background: #fff;
+  color: var(--hta-crimson);
+}
+
+.hta-btn--light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= Главный экран ================= */
+.hta-hero {
+  padding: 32px 0 40px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(59, 111, 216, 0.12), transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, var(--hta-tint) 100%);
+}
+
+.hta-hero__inner {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.hta-hero__eyebrow {
+  color: var(--hta-crimson);
+}
+
+.hta-hero__title {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--hta-ink);
+}
+
+.hta-hero__line {
+  display: block;
+  /* Строки заголовка выезжают по очереди */
+  animation: hta-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hta-hero__line + .hta-hero__line {
+  animation-delay: 0.15s;
+}
+
+.hta-hero__highlight {
+  color: var(--hta-blue);
+}
+
+.hta-hero__subtitle {
+  margin-top: 16px;
+  font-size: 17px;
+  color: var(--hta-muted);
+  max-width: 48ch;
+  animation: hta-rise 0.8s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hta-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  animation: hta-rise 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hta-hero__scene {
+  position: relative;
+  padding: 16px 12px 8px;
+  border-radius: var(--hta-radius);
+  background: linear-gradient(180deg, #e7eefb 0%, #ffffff 75%);
+  border: 1px solid var(--hta-border);
+  box-shadow: 0 20px 40px rgba(19, 32, 74, 0.08);
+  animation: hta-pop 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hta-hero__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px; /* слева, чтобы не закрывать колледж справа */
+  display: grid;
+  justify-items: center;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--hta-ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.1;
+  box-shadow: 0 8px 20px rgba(15, 26, 51, 0.3);
+  animation: hta-float 3s ease-in-out infinite;
+}
+
+.hta-hero__badge strong {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.hta-hero__badge small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+@keyframes hta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hta-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hta-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ================= Маршрут ================= */
+.hta-route {
+  display: grid;
+  gap: 32px;
+}
+
+.hta-map {
+  --num: 64px; /* диаметр кружка с номером шага */
+  position: relative;
+  padding: 24px 16px 28px;
+  border-radius: var(--hta-radius);
+  background: #fff;
+  border: 1px solid var(--hta-border);
+}
+
+/* «Вы здесь» */
+.hta-map__start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: calc(var(--num) / 2 - 20px); /* центр метки над центром кружка */
+}
+
+.hta-map__pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f2dde3;
+}
+
+.hta-map__pin::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--hta-crimson);
+  border: 3px solid #fff;
+}
+
+.hta-map__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--hta-crimson);
+  animation: hta-ping 1.8s ease-out infinite;
+}
+
+@keyframes hta-ping {
+  from {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.hta-map__here {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--hta-crimson);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Этапы
+   Геометрия тропинки:
+   - под каждым кружком идёт вертикальный пунктир до конца шага (::after);
+   - в отступе сверху следующего шага svg-кривая переводит тропинку на другую сторону. */
+.hta-steps {
+  display: grid;
+}
+
+.hta-step {
+  --gap-top: 56px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--num) 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-top: var(--gap-top); /* место для кривой от предыдущего шага */
+}
+
+.hta-step:first-child {
+  --gap-top: 28px;
+}
+
+/* Короткий пунктир от «Вы здесь» к первому шагу */
+.hta-step:first-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--num) / 2 - 1.5px);
+  height: var(--gap-top);
+  border-left: 3px dotted var(--hta-navy);
+}
+
+/* Вертикальный пунктир под кружком — до конца шага */
+.hta-step::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--gap-top) + var(--num));
+  bottom: 0;
+  left: calc(var(--num) / 2 - 1.5px);
+  border-left: 3px dotted var(--hta-navy);
+}
+
+.hta-step--right::after {
+  left: auto;
+  right: calc(var(--num) / 2 - 1.5px);
+}
+
+.hta-step--right {
+  grid-template-columns: 1fr var(--num);
+  text-align: right;
+}
+
+.hta-step--right .hta-step__num {
+  order: 2;
+}
+
+.hta-step__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--num);
+  height: var(--num);
+  border-radius: 50%;
+  background: var(--step-tone);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  border: 5px solid #fff;
+  box-shadow: 0 6px 18px rgba(19, 32, 74, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.hta-step:hover .hta-step__num {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+/* Пунктирная тропинка между шагами */
+.hta-step__path {
+  position: absolute;
+  top: 0;
+  left: calc(var(--num) / 2);
+  width: calc(100% - var(--num));
+  height: calc(var(--gap-top) + var(--num) / 2);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hta-step__path path {
+  fill: none;
+  stroke: var(--hta-navy);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9;
+}
+
+/* Тропинка «прорисовывается», когда шаг появился на экране */
+.hta-step__path--to-right {
+  clip-path: inset(0 100% 0 0);
+}
+
+.hta-step__path--to-left {
+  clip-path: inset(0 0 0 100%);
+}
+
+.hta-step.is-visible .hta-step__path {
+  clip-path: inset(0);
+  transition: clip-path 0.9s 0.2s ease-out;
+}
+
+.hta-step__body {
+  padding-top: 6px;
+}
+
+.hta-step__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hta-step--right .hta-step__top {
+  justify-content: flex-end;
+}
+
+.hta-step__day {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eaf0fb;
+  color: var(--hta-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hta-step__icon {
+  color: var(--hta-crimson);
+}
+
+.hta-step__title {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--hta-ink);
+}
+
+.hta-step__text {
+  margin-top: 4px;
+  color: var(--hta-muted);
+}
+
+.hta-step__tip {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbf3f5;
+  color: #5c2335;
+  font-size: 14px;
+  text-align: left;
+}
+
+.hta-step__tip svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--hta-crimson);
+}
+
+/* Финиш: флагшток стоит ровно под последним кружком */
+.hta-map__finish {
+  display: flex;
+  align-items: flex-end;
+  gap: 44px;
+  padding-top: 20px;
+  border-left: 0;
+}
+
+.hta-map__finish--right {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: right;
+  padding-right: calc(var(--num) / 2 - 2px);
+}
+
+.hta-map__finish--left {
+  padding-left: calc(var(--num) / 2 - 2px);
+}
+
+.hta-map__flag {
+  position: relative;
+  flex-shrink: 0;
+  width: 4px;
+  height: 56px;
+  background: var(--hta-ink);
+  border-radius: 2px;
+}
+
+/* На правой стороне полотнище смотрит влево, чтобы не вылезать за карточку */
+.hta-map__finish--right .hta-map__flag span {
+  left: auto;
+  right: 4px;
+  transform-origin: right center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22% 50%);
+}
+
+.hta-map__flag::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hta-ink);
+}
+
+.hta-map__flag span {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 30px;
+  height: 20px;
+  background: var(--hta-crimson);
+  clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%);
+  transform-origin: left center;
+  animation: hta-flag 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes hta-flag {
+  from {
+    transform: skewY(-8deg) scaleX(0.85);
+  }
+  to {
+    transform: skewY(6deg) scaleX(1);
+  }
+}
+
+.hta-map__finish-label {
+  display: block;
+  color: var(--hta-crimson);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.hta-map__finish-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--hta-ink);
+}
+
+/* Сроки рассмотрения */
+.hta-terms {
+  padding: 24px;
+  border-radius: var(--hta-radius);
+  background: var(--hta-ink);
+  color: #fff;
+}
+
+.hta-terms__title {
+  color: #fff; /* явно: глобальный h2 из index.css иначе перекрасит в тёмный */
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.hta-terms__list {
+  display: grid;
+  gap: 4px;
+  margin: 20px 0 24px;
+}
+
+.hta-terms__item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+/* Вертикальная линия между пунктами */
+.hta-terms__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 19px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.hta-terms__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #9fb8ef;
+}
+
+.hta-terms__item:last-child .hta-terms__icon {
+  background: var(--hta-crimson);
+  color: #fff;
+}
+
+.hta-terms__name {
+  display: block;
+  font-weight: 700;
+}
+
+.hta-terms__time {
+  display: block;
+  font-size: 14px;
+  color: #a9b6d3;
+}
+
+.hta-terms .hta-btn {
+  width: 100%;
+}
+
+/* ================= Документы ================= */
+.hta-docs {
+  display: grid;
+  gap: 28px;
+}
+
+.hta-progress {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--hta-tint);
+}
+
+.hta-progress__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--hta-muted);
+}
+
+.hta-progress__row strong {
+  color: var(--hta-ink);
+}
+
+.hta-progress__bar {
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #dfe5f1;
+  overflow: hidden;
+}
+
+.hta-progress__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--hta-blue), var(--hta-crimson));
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hta-progress__msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--hta-muted);
+}
+
+.hta-progress__msg.is-done {
+  color: #15803d;
+  font-weight: 700;
+  animation: hta-pop 0.5s ease both;
+}
+
+.hta-docs__list {
+  border-top: 1px solid var(--hta-border);
+}
+
+.hta-doc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--hta-border);
+  background: none;
+  color: var(--hta-text);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.hta-doc:hover {
+  background: #fafbfe;
+}
+
+.hta-doc:focus-visible {
+  outline: 3px solid var(--hta-blue);
+  outline-offset: -3px;
+}
+
+.hta-doc__box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--hta-crimson);
+  color: transparent;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hta-doc.is-checked {
+  color: var(--hta-muted);
+  text-decoration: line-through;
+}
+
+.hta-doc.is-checked .hta-doc__box {
+  background: var(--hta-crimson);
+  color: #fff;
+  animation: hta-check 0.35s ease;
+}
+
+@keyframes hta-check {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* ================= Стоимость ================= */
+.hta-price {
+  padding: 56px 0;
+  background: var(--hta-ink);
+  color: #fff;
+  scroll-margin-top: 64px;
+}
+
+.hta-price__inner {
+  display: grid;
+  gap: 24px;
+}
+
+.hta-price__value {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hta-price__note {
+  margin-top: 12px;
+  color: #b7c2dc;
+  font-size: 18px;
+}
+
+.hta-price__discounts-title {
+  font-weight: 700;
+  color: #b7c2dc;
+}
+
+.hta-price__discounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hta-price__discounts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.hta-price__discounts li:hover {
+  background: var(--hta-crimson);
+}
+
+.hta-price__phones {
+  margin-top: 24px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.hta-price__phones a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.hta-price__phones a:hover {
+  border-color: currentColor;
+}
+
+/* ================= О колледже ================= */
+.hta-about {
+  display: grid;
+  gap: 28px;
+}
+
+.hta-about__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.hta-fact {
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: var(--hta-tint);
+  border: 1px solid var(--hta-border);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hta-fact.is-visible:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(19, 32, 74, 0.1);
+}
+
+.hta-fact__value {
+  display: block;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--hta-blue);
+}
+
+.hta-fact__label {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--hta-muted);
+}
+
+/* ================= FAQ ================= */
+.hta-faq__list {
+  display: grid;
+  gap: 10px;
+}
+
+.hta-faq__item {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--hta-border);
+}
+
+.hta-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  font-weight: 700;
+  color: var(--hta-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.hta-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.hta-faq__item summary:focus-visible {
+  outline: 3px solid var(--hta-blue);
+  border-radius: 14px;
+}
+
+.hta-faq__chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.hta-faq__item[open] .hta-faq__chevron {
+  transform: rotate(180deg);
+}
+
+.hta-faq__item p {
+  padding: 0 18px 18px;
+  color: var(--hta-muted);
+  animation: hta-rise 0.35s ease both;
+}
+
+/* ================= Финальный призыв ================= */
+.hta-cta {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--hta-crimson) 0%, #5d1029 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.hta-cta__steps {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+/* Следы появляются по очереди, как будто кто-то идёт */
+.hta-cta__steps svg {
+  opacity: 0.2;
+  animation: hta-footstep 2.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+.hta-cta__steps svg:nth-child(even) {
+  transform: translateY(6px);
+}
+
+@keyframes hta-footstep {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+.hta-cta__title {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.hta-cta__text {
+  max-width: 44ch;
+  color: #f3d5dd;
+  margin-bottom: 8px;
+}
+
+/* ================= Планшет (768px+) ================= */
+@media (min-width: 768px) {
+  .hta-container {
+    padding: 0 32px;
+  }
+
+  .hta-section,
+  .hta-price {
+    padding: 80px 0;
+  }
+
+  .hta-section-title {
+    font-size: 36px;
+  }
+
+  .hta-hero {
+    padding: 56px 0 64px;
+  }
+
+  .hta-hero__title {
+    font-size: 56px;
+  }
+
+  .hta-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hta-map {
+    padding: 32px 32px 36px;
+  }
+
+  .hta-map {
+    --num: 76px;
+  }
+
+  .hta-step {
+    --gap-top: 64px;
+    gap: 20px;
+  }
+
+  .hta-step:first-child {
+    --gap-top: 32px;
+  }
+
+  .hta-step__title {
+    font-size: 24px;
+  }
+
+  .hta-step__body {
+    max-width: 440px;
+  }
+
+  .hta-step--right .hta-step__body {
+    justify-self: end;
+  }
+
+  .hta-price__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .hta-price__value {
+    font-size: 88px;
+  }
+
+  .hta-about__facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hta-faq {
+    max-width: 820px;
+  }
+
+  .hta-cta {
+    padding: 56px 40px;
+  }
+
+  .hta-cta__title {
+    font-size: 36px;
+  }
+}
+
+/* ================= Десктоп (1280px+) ================= */
+@media (min-width: 1280px) {
+  .hta-hero__inner {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+  }
+
+  .hta-hero__title {
+    font-size: 62px;
+  }
+
+  .hta-route {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* Сроки «прилипают» при прокрутке маршрута */
+  .hta-route__aside {
+    position: sticky;
+    top: 96px;
+    padding-top: 92px;
+  }
+
+  .hta-docs {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .hta-about {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hta-faq {
+    max-width: 900px;
+  }
+}
+
+/* ---------- Если пользователь отключил анимации в системе ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hta *,
+  .hta *::before,
+  .hta *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hta-step__path {
+    clip-path: none !important;
+  }
+}

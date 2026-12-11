@@ -12,7 +12,8 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { collegeInfo, navigation, applyButton } from '../data/navigation';
+import { Link, NavLink } from 'react-router-dom';
+import { collegeInfo, navigation, applyButton, isPageLink } from '../data/navigation';
 import { contacts, socials, footerText } from '../data/footerData';
 import './Footer.css';
 
@@ -52,7 +53,7 @@ export default function Footer() {
       <div className="footer__inner">
         {/* ---------- О колледже ---------- */}
         <div className="footer__col footer__col--about">
-          <a href="#top" className="footer__logo">
+          <Link to="/" className="footer__logo">
             <span className="footer__logo-icon">
               <GraduationCap size={22} aria-hidden="true" />
             </span>
@@ -60,13 +61,13 @@ export default function Footer() {
               <span className="footer__logo-name">{collegeInfo.name}</span>
               <span className="footer__logo-sub">{collegeInfo.subtitle}</span>
             </span>
-          </a>
+          </Link>
           <p className="footer__about">{footerText.about}</p>
 
-          <a href={applyButton.href} className="footer__cta">
+          <Link to={applyButton.to} className="footer__cta">
             {applyButton.label}
             <ArrowRight size={18} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         {/* ---------- Навигация ---------- */}
@@ -75,9 +76,21 @@ export default function Footer() {
           <ul className="footer__list">
             {navigation.map((item) => (
               <li key={item.id}>
-                <a href={item.href} className="footer__link">
-                  {item.label}
-                </a>
+                {isPageLink(item.to) ? (
+                  <NavLink
+                    to={item.to}
+                    end
+                    className={({ isActive }) =>
+                      `footer__link ${isActive ? 'footer__link--active' : ''}`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ) : (
+                  <Link to={item.to} className="footer__link">
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
