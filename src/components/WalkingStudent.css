@@ -264,3 +264,19 @@
     display: none;
   }
 }
+
+/* ---------- Тёмная тема: «вечерняя» сцена ----------
+   CSS-свойства fill/stroke сильнее SVG-атрибутов, поэтому перекрашиваем здесь. */
+:root[data-theme='dark'] .ws-trail,
+:root[data-theme='dark'] .ws-pole {
+  stroke: #8eaae0;
+  fill: #8eaae0;
+}
+
+:root[data-theme='dark'] .ws-ground {
+  stroke: #33415f;
+}
+
+:root[data-theme='dark'] .ws-clouds {
+  opacity: 0.35;
+}

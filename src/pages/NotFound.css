@@ -1,14 +1,24 @@
 /* src/pages/NotFound.css — страница 404 */
 
 .nf {
+  --nf-bg: #f4f6fb;
+  --nf-text: #1b2430;
+  --nf-heading: #0f1a33;
+  --nf-muted: #5b6776;
+  --nf-crimson: #9b1b3d;
+  --nf-surface: #ffffff;
+  --nf-border: #e3e8ef;
+  --nf-code-bg: #e6ebf5;
+  --nf-code-text: #13204a;
+
   flex: 1;
   display: grid;
   place-items: center;
   padding: 48px 16px 64px;
   background:
     radial-gradient(circle at 50% 0%, rgba(59, 111, 216, 0.1), transparent 55%),
-    #f4f6fb;
-  color: #1b2430;
+    var(--nf-bg);
+  color: var(--nf-text);
   text-align: center;
 }
 
@@ -23,13 +33,13 @@
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #0f1a33;
+  color: var(--nf-heading);
 }
 
 /* «0» в середине — красный и покачивается, как потерянная монетка */
 .nf__code span {
   display: inline-block;
-  color: #9b1b3d;
+  color: var(--nf-crimson);
   animation: nf-wobble 2.4s ease-in-out infinite;
 }
 
@@ -53,21 +63,21 @@
   font-size: 26px;
   font-weight: 800;
   line-height: 1.2;
-  color: #0f1a33;
+  color: var(--nf-heading);
   letter-spacing: normal;
 }
 
 .nf__text {
   margin: 12px auto 0;
   max-width: 46ch;
-  color: #5b6776;
+  color: var(--nf-muted);
 }
 
 .nf__path {
   padding: 2px 6px;
   font-size: 14px;
-  background: #e6ebf5;
-  color: #13204a;
+  background: var(--nf-code-bg);
+  color: var(--nf-code-text);
   word-break: break-all;
 }
 
@@ -115,13 +125,13 @@
 }
 
 .nf__btn--ghost {
-  background: #fff;
-  color: #0f1a33;
-  border: 2px solid #e3e8ef;
+  background: var(--nf-surface);
+  color: var(--nf-heading);
+  border: 2px solid var(--nf-border);
 }
 
 .nf__btn--ghost:hover {
-  border-color: #0f1a33;
+  border-color: var(--nf-heading);
 }
 
 @media (min-width: 768px) {
@@ -147,4 +157,23 @@
   .nf__code span {
     animation: none;
   }
+}
+
+/* ---------- Тёмная тема ---------- */
+:root[data-theme='dark'] .nf {
+  --nf-bg: #0b1220;
+  --nf-text: #e8edf7;
+  --nf-heading: #eef2fb;
+  --nf-muted: #a3aec2;
+  --nf-crimson: #d64a70;
+  --nf-surface: #121b2e;
+  --nf-border: #243049;
+  --nf-code-bg: #16213a;
+  --nf-code-text: #b9ccf5;
+}
+
+:root[data-theme='dark'] .nf__scene {
+  padding: 12px 8px 4px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1c2c55 0%, #121b2e 80%);
 }

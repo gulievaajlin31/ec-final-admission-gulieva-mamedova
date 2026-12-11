@@ -1,10 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ec-final-admission-gulieva-mamedova</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Приёмная комиссия Инженерного колледжа E|C: направления, сроки, документы и стоимость обучения."
+    />
+    <title>Приёмная комиссия — Инженерный колледж E|C</title>
+    <!--
+      Ставим тему и язык ДО загрузки React, иначе при перезагрузке страница
+      на долю секунды мигнёт светлой темой. Ключи совпадают с useTheme.js и languages.js.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem('ec-theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'dark' ? '#0b1220' : '#ffffff');
+
+          var lang = localStorage.getItem('ec-lang');
+          if (lang === 'ru' || lang === 'ky' || lang === 'en') root.lang = lang;
+        } catch (e) {
+          root.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

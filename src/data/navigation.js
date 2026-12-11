@@ -3,23 +3,41 @@
 // to — адрес для <Link>/<NavLink> из react-router-dom:
 //   '/how-to-apply'  — отдельная страница (подсвечивается как активная через NavLink);
 //   '/#programs'     — блок на главной: переходим на «/» и прокручиваем к id="programs".
+// Тексты — объекты { ru, ky, en }: компонент берёт нужный язык через tr() из useLanguage().
 
 export const collegeInfo = {
-  name: 'Инженерный колледж',
-  subtitle: 'Приёмная комиссия',
+  name: { ru: 'Инженерный колледж', ky: 'Инженердик колледж', en: 'Engineering College' },
+  subtitle: { ru: 'Приёмная комиссия', ky: 'Кабыл алуу комиссиясы', en: 'Admissions Office' },
 };
 
 export const navigation = [
-  { id: 'how-to-apply', label: 'Как поступить', to: '/how-to-apply' },
-  { id: 'programs', label: 'Специальности', to: '/#programs' },
-  { id: 'dates', label: 'Сроки', to: '/#dates' },
-  { id: 'documents', label: 'Документы', to: '/how-to-apply#documents' },
-  { id: 'tuition', label: 'Стоимость', to: '/how-to-apply#tuition' },
-  { id: 'contacts', label: 'Контакты', to: '#contacts' }, // подвал есть на каждой странице
+  {
+    id: 'how-to-apply',
+    label: { ru: 'Как поступить', ky: 'Кантип тапшыруу', en: 'How to apply' },
+    to: '/how-to-apply',
+  },
+  {
+    id: 'programs',
+    label: { ru: 'Специальности', ky: 'Адистиктер', en: 'Programs' },
+    to: '/#programs',
+  },
+  { id: 'dates', label: { ru: 'Сроки', ky: 'Мөөнөттөр', en: 'Dates' }, to: '/#dates' },
+  {
+    id: 'documents',
+    label: { ru: 'Документы', ky: 'Документтер', en: 'Documents' },
+    to: '/how-to-apply#documents',
+  },
+  {
+    id: 'tuition',
+    label: { ru: 'Стоимость', ky: 'Баасы', en: 'Tuition' },
+    to: '/how-to-apply#tuition',
+  },
+  // подвал есть на каждой странице
+  { id: 'contacts', label: { ru: 'Контакты', ky: 'Байланыш', en: 'Contacts' }, to: '#contacts' },
 ];
 
 export const applyButton = {
-  label: 'Подать заявку',
+  label: { ru: 'Подать заявку', ky: 'Арыз берүү', en: 'Apply now' },
   to: '/#apply',
 };
 
