@@ -1,20 +1,13 @@
 // src/pages/Teachers.jsx
-// Страница преподавателей: фильтр по направлению, сетка карточек,
+// Страница преподавателей: сетка карточек,
 // по клику на карточку — окно с фото, рассказом и цитатой (TeacherModal).
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { teachers } from '../data/teachersData';
-import { programs } from '../data/homeData';
 import { useLanguage } from '../i18n/LanguageContext';
 import TeacherAvatar from '../components/TeacherAvatar';
 import TeacherModal from '../components/TeacherModal';
 import './Teachers.css';
-
-// Фильтры: все, руководство, направления и общие предметы — только те, где есть преподаватели
-const groups = ['leadership', ...programs.map((p) => p.id), 'general'];
-const filters = ['all', ...groups.filter((id) => teachers.some((teacher) => teacher.group === id))];
-
-const matchesFilter = (teacher, filter) => filter === 'all' || teacher.group === filter;
 
 function TeacherCard({ teacher, onOpen }) {
   const { t, tr } = useLanguage();
@@ -48,17 +41,7 @@ function TeacherCard({ teacher, onOpen }) {
 
 export default function Teachers() {
   const { t } = useLanguage();
-  const [filter, setFilter] = useState('all');
   const [openedTeacher, setOpenedTeacher] = useState(null);
-
-  const visible = teachers.filter((teacher) => matchesFilter(teacher, filter));
-
-  function filterLabel(id) {
-    if (id === 'all') return t('teachers.all');
-    if (id === 'leadership') return t('teachers.leadership');
-    if (id === 'general') return t('teachers.general');
-    return programs.find((p) => p.id === id).title;
-  }
 
   return (
     <main className="teachers" id="top">
@@ -69,22 +52,8 @@ export default function Teachers() {
           <p className="teachers-head__text">{t('teachers.text')}</p>
         </header>
 
-        <div className="teachers-filters" role="group" aria-label={t('teachers.filter')}>
-          {filters.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="teachers-filters__chip"
-              aria-pressed={filter === id}
-              onClick={() => setFilter(id)}
-            >
-              {filterLabel(id)}
-            </button>
-          ))}
-        </div>
-
         <div className="teachers-grid">
-          {visible.map((teacher) => (
+          {teachers.map((teacher) => (
             <TeacherCard key={teacher.id} teacher={teacher} onOpen={setOpenedTeacher} />
           ))}
         </div>
