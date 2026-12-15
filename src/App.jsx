@@ -14,7 +14,8 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <BrowserRouter>
+    // basename — та же папка, что и base в vite.config.js (на GitHub Pages сайт лежит не в корне)
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ScrollManager />
       <Header />
 
