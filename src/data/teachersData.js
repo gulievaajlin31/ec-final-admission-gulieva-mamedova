@@ -2,47 +2,41 @@
 // Преподаватели и руководство колледжа для страницы /teachers.
 //
 // Источники:
-//   - имена, должности и биографии (ru, en) — исходный код официального сайта колледжа,
-//     github.com/Engineering-College-LA/ec_webpage, src/components/about-us/TeachersConveyor.jsx;
-//   - цитата и фото директора — college.edu.kg (блок с цитатой на главной), факты — «О колледже»;
-//   - фото — с официального сайта (src/assets/Teachers_img), уменьшены до 640×800;
-//     *.webp — уже сжатые копии из репозитория edomamutov6-lab/ec-final-software-engineering-mamutov.
+//   всё — с официального сайта колледжа (college.edu.kg), исходный код: github.com/Engineering-College-LA/ec_webpage
+//   - имена, должности, биографии (ru, en) и фото — src/components/about-us/TeachersConveyor.jsx
+//     и src/assets/Teachers_img (фото уменьшены до 640×800);
+//   - директор: должность и цитата — блок с цитатой на главной (public/locales/*/translation.json, quoteSection),
+//     фото — src/assets/person_01.jpg (рядом с цитатой), текст — краткая справка о Light Academy (summaryShort).
+// Тексты перенесены дословно, без сокращений и своих переводов.
 // Кыргызских текстов в источнике нет: для ky показывается русский вариант (см. tr в LanguageProvider).
 //
-// group — к какому фильтру относится преподаватель:
-//   'leadership' — руководство, id направления (как в homeData.js) — преподаватели направления,
-//   'general' — общеобразовательные предметы и службы колледжа.
-// photo — путь от папки public/ (например, 'teachers/doolos.webp'). На странице — только те, у кого есть фото;
+// photo — путь от папки public/ (например, 'teachers/doolos-aibek-uulu.jpg'). На странице — только те, у кого есть фото;
 // если файл не загрузится, вместо него покажутся инициалы.
 // quote — только настоящая цитата со слов самого человека; если её нет — поле не заполняем.
 
 export const teachers = [
   {
     id: 'shaidullaev',
-    group: 'leadership',
     name: { ru: 'Нурлан Шайдуллаев', en: 'Nurlan Shaidullaev' },
-    role: { ru: 'Генеральный директор', ky: 'Башкы директор', en: 'Chief Executive Officer' },
+    role: { ru: "Генеральный директор, Инженерный колледж E|C", en: "CEO, Engineering College (E|C)" },
     photo: 'teachers/nurlan-shaidullaev.jpg',
     bio: {
-      ru: 'Руководит Инженерным колледжем E|C. Колледж открылся в Бишкеке в 2026 году и входит в Light Academy, которая с 2018 года управляет пятью международными школами в регионах Кыргызстана.',
-      ky: 'E|C Инженердик колледжин жетектейт. Колледж Бишкекте 2026-жылы ачылган жана 2018-жылдан бери Кыргызстандын аймактарында беш эл аралык мектепти башкарган Light Academy курамына кирет.',
-      en: 'Leads E|C Engineering College. The college opened in Bishkek in 2026 and is part of Light Academy, which has run five international schools in the regions of Kyrgyzstan since 2018.',
+      ru: "С 2018 года Light Academy управляет пятью международными школами в регионах Кыргызстана. В 2026 году открывает инженерный колледж E|C в Бишкеке.",
+      en: "Since 2018, Light Academy has run five international schools across Kyrgyzstan. In 2026 it opens E|C, an engineering college in Bishkek.",
     },
     quote: {
-      ru: 'Знание без применения остаётся незавершённым. Миссия E|C — вести студентов от понимания к реализации.',
-      ky: 'Колдонулбаган билим аягына чыкпай калат. E|C миссиясы — студенттерди түшүнүүдөн ишке ашырууга алып баруу.',
-      en: 'Knowledge without application remains unfinished. The mission of E|C is to lead students from understanding to implementation.',
+      ru: "Знание без применения остаётся незавершённым. Миссия E|C — вести студентов от понимания к реализации, от теории к производству и от образования к осязаемым результатам, которые укрепляют экономику нашего региона.",
+      en: "Knowledge without application remains incomplete. The mission of E|C is to guide students from understanding to execution, from theory to production, and from education to tangible outcomes that strengthen our regional economy.",
     },
   },
   {
     id: 'doolos',
-    group: 'cybersecurity',
     name: { ru: 'Доолос Айбек уулу', en: 'Doolos Aibek uulu' },
     role: {
       ru: 'Заведующий учебной частью, преподаватель кибербезопасности',
       en: 'Vice Principal for Academic Affairs, Cybersecurity Instructor',
     },
-    photo: 'teachers/doolos.webp',
+    photo: 'teachers/doolos-aibek-uulu.jpg',
     bio: {
       ru: 'PhD в области электротехники и компьютерной инженерии (KAUST), магистр материаловедения и нанотехнологий (Bilkent University), бакалавр физики (METU).\n\nВ Инженерном колледже отвечает за академическое развитие, преподаёт кибербезопасность и готовит к SAT. Ранее — ассистент-профессор в UCA, участвовал в разработке учебных программ.\n\nАвтор публикаций в IEEE Transactions on Antennas and Propagation. Развивает аналитическое мышление и практические навыки студентов.',
       en: 'PhD in Electrical and Computer Engineering (KAUST), MSc in Materials Science and Nanotechnology (Bilkent University), BSc in Physics (METU).\n\nOversees academic quality, teaches cybersecurity, and prepares students for the SAT. Previously an Assistant Professor at UCA, contributing to curriculum design.\n\nPublished in IEEE Transactions on Antennas and Propagation. Focuses on developing analytical thinking and practical engineering skills.',
@@ -50,7 +44,6 @@ export const teachers = [
   },
   {
     id: 'ramil',
-    group: 'software-engineering',
     name: { ru: 'Рамиль Салихар', en: 'Ramil Salikhar' },
     role: {
       ru: 'Преподаватель / Специалист по разработке ПО',
@@ -64,7 +57,6 @@ export const teachers = [
   },
   {
     id: 'elnazar',
-    group: 'software-engineering',
     name: { ru: 'Эльназар Уланбек уулу', en: 'Elnazar Ulanbek' },
     role: { ru: 'Преподаватель / Backend-разработчик', en: 'Instructor / Backend Developer' },
     photo: 'teachers/elnazar-ulanbek-uulu.jpg',
@@ -75,7 +67,6 @@ export const teachers = [
   },
   {
     id: 'zhibek',
-    group: 'it-management',
     name: { ru: 'Жибек Алыкулова', en: 'Zhibek Alykulova' },
     role: {
       ru: 'Руководитель программы «Менеджмент», старший преподаватель',
@@ -89,21 +80,19 @@ export const teachers = [
   },
   {
     id: 'erbol',
-    group: 'marketing',
     name: { ru: 'Эрбол Советалы уулу', en: 'Erbol Sovetaly uulu' },
     role: { ru: 'Менеджер по маркетингу и коммуникациям', en: 'Marketing and Communications Manager' },
     photo: 'teachers/erbol-sovetaly-uulu.jpg',
     bio: {
-      ru: 'Специалист в области маркетинга, медиа и стратегических коммуникаций с опытом продвижения образовательных проектов, организации мероприятий и взаимодействия с разными аудиториями.\n\nОкончил Университет Центральной Азии по направлению «Коммуникации и медиа». Представлял образовательные программы в школах Кыргызстана и Казахстана, организовывал дни открытых дверей и крупные мероприятия. Работал в телевизионном производстве и вёл форумы, университетские церемонии и TEDx.\n\nОпыт в медиа, публичных выступлениях и работе с молодёжью помогает ему создавать содержательные коммуникационные кампании.',
-      en: 'Specialist in marketing, media, and strategic communications with experience in promoting educational projects, organizing events, and engaging diverse audiences.\n\nGraduated from the University of Central Asia with a degree in Communications and Media. Presented educational programs at schools across Kyrgyzstan and Kazakhstan, hosted Open House days and major events. Worked in television production and hosted forums, university commencements, and TEDx.\n\nHis expertise in media, public speaking, and youth engagement enables him to craft impactful communication campaigns.',
+      ru: "Специалист в области маркетинга, медиа и стратегических коммуникаций с опытом продвижения образовательных проектов, организации мероприятий и взаимодействия с разными аудиториями. В своей работе сочетает креативный подход, публичные коммуникации и понимание потребностей целевой аудитории, формируя узнаваемый образ колледжа и выстраивая доверительные отношения с абитуриентами, студентами, родителями и партнерами.\n\nОкончил Университет Центральной Азии по направлению «Коммуникации и медиа». Имеет опыт представления образовательных программ в школах Кыргызстана и Казахстана, организации дней открытых дверей и проведения крупных официальных, образовательных и культурных мероприятий. Работал в телевизионном производстве, создавая и ведя собственный проект, а также выступал ведущим форумов, университетских церемоний, TEDx и международных мероприятий. Опыт в медиа, публичных выступлениях и работе с молодежью помогает ему создавать содержательные коммуникационные кампании и эффективно представлять ценности Инженерного Колледжа.",
+      en: "Specialist in marketing, media, and strategic communications with experience in promoting educational projects, organizing events, and engaging diverse audiences. Combines a creative approach, public communications, and a deep understanding of audience needs to build a recognizable college brand and foster trust with applicants, students, parents, and partners.\n\nGraduated from the University of Central Asia with a degree in Communications and Media. Experienced in presenting educational programs at schools across Kyrgyzstan and Kazakhstan, hosting Open House days, and managing major official, educational, and cultural events. Worked in television production creating and hosting his own program, and served as a master of ceremonies for forums, university commencements, TEDx, and international events. His expertise in media, public speaking, and youth engagement enables him to craft impactful communication campaigns and effectively represent the values of the Engineering College.",
     },
   },
   {
     id: 'eldar',
-    group: 'general',
     name: { ru: 'Эльдар Уланов', en: 'Eldar Ulanov' },
     role: { ru: 'Преподаватель компьютерной грамотности', en: 'Computer Literacy Instructor' },
-    photo: 'teachers/eldar-ulanov.webp',
+    photo: 'teachers/eldar-ulanov.jpg',
     bio: {
       ru: 'Выпускник факультета компьютерных наук. Менеджер проектов и соучредитель APRD — Asman Peak Research & Development.\n\nПреподаёт компьютерную грамотность: Microsoft Office, операционные системы, облачные технологии, основы кибербезопасности, Git и GitHub.\n\nРуководил командами в разработке платформ в сфере здравоохранения, e-commerce и образования. Получил 2 государственных и международных гранта.',
       en: 'Computer Science graduate, project manager, and co-founder of APRD — Asman Peak Research & Development.\n\nTeaches Computer Literacy: Microsoft Office, operating systems, cloud technologies, cybersecurity fundamentals, Git and GitHub.\n\nLed technical teams in HealthTech, E-commerce, and education platforms. Secured 2 government and international grants.',
@@ -111,10 +100,9 @@ export const teachers = [
   },
   {
     id: 'zumrad',
-    group: 'general',
     name: { ru: 'Зумрад Уйсал', en: 'Zumrad Uysal' },
     role: { ru: 'Преподаватель английского языка', en: 'English Language Instructor' },
-    photo: 'teachers/zumrad-uysal.webp',
+    photo: 'teachers/zumrad-uysal.jpg',
     bio: {
       ru: 'Магистр педагогики (MAT, AUCA). Магистр и бакалавр романо-германской филологии (КГНУ).\n\nБолее 25 лет опыта в образовании. Работала в системе «Сапат», лицее «Айчурек», Silk Road International School, лицее Айтматова. С 2023 года — на факультете педагогики в AUCA.\n\nФокусируется на развитии языковых навыков и академической поддержке студентов.',
       en: "Master of Arts in Teaching (AUCA). MA and BA in Romance and Germanic Philology (KGNU).\n\nOver 25 years in education. Worked in the 'Sapat' system, Bishkek Lyceum Aichurek, Silk Road International School, and Chyngyz Aitmatov Lyceum. Since 2023 at AUCA's Faculty of Pedagogy.\n\nFocuses on developing language proficiency and academic skills.",
@@ -122,10 +110,9 @@ export const teachers = [
   },
   {
     id: 'jyldyz',
-    group: 'general',
     name: { ru: 'Жылдыз Биигелдиева', en: 'Jyldyz Biigeldieva' },
     role: { ru: 'Преподаватель английского языка', en: 'English Language Instructor' },
-    photo: 'teachers/jyldyz-biigeldieva.webp',
+    photo: 'teachers/jyldyz-biigeldieva.jpg',
     bio: {
       ru: 'Магистрант программы Curriculum & Instruction, North American University (США). Бакалавр по английскому языку и литературе (Alatoo International University) — золотая медаль, стипендия президента. Участник программы UGRAD в Berea College.\n\nБолее 10 лет международного опыта преподавания (Лаос, Кыргызстан, США). International School of Laos (Cambridge IGCSE), Silk Road International School.\n\nПрошла Cambridge CELTA, IGCSE, Oxford Training.',
       en: "Pursuing M.A. in Curriculum & Instruction at North American University (USA). Bachelor's in English Language & Literature, Alatoo International University — gold medal, Presidential Scholarship. UGRAD exchange at Berea College.\n\nOver 10 years of international teaching experience (Laos, Kyrgyzstan, USA). International School of Laos (Cambridge IGCSE), Silk Road International School.\n\nCompleted Cambridge CELTA, IGCSE, and Oxford training programs.",
@@ -133,7 +120,6 @@ export const teachers = [
   },
   {
     id: 'azamat',
-    group: 'general',
     name: { ru: 'Азамат Аскаров', en: 'Azamat Askarov' },
     role: {
       ru: 'Преподаватель математики, тренер по олимпиадной математике',
@@ -147,7 +133,6 @@ export const teachers = [
   },
   {
     id: 'nurzhan',
-    group: 'general',
     name: { ru: 'Нуржан Бексултанова', en: 'Nurzhan Beksultanova' },
     role: { ru: 'Преподаватель химии', en: 'Chemistry Instructor' },
     photo: 'teachers/nurzhan-beksultanova.jpg',
@@ -158,7 +143,6 @@ export const teachers = [
   },
   {
     id: 'munara',
-    group: 'general',
     name: { ru: 'Мунара Бекболотова', en: 'Munara Bekbolotova' },
     role: { ru: 'Психолог, специалист по профориентации', en: 'Psychologist, Career Guidance Specialist' },
     photo: 'teachers/munara-bekbolotova.jpg',
@@ -169,7 +153,6 @@ export const teachers = [
   },
   {
     id: 'baktyar',
-    group: 'general',
     name: { ru: 'Бактияр Абдылдаев', en: 'Baktyar Abdyldaev' },
     role: { ru: 'Преподаватель физической культуры', en: 'Physical Education Instructor' },
     photo: 'teachers/baktyar-abdyldaev.jpg',
