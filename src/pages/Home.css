@@ -456,10 +456,15 @@
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  padding-top: 16px;
+  align-self: flex-start;
+  padding: 16px 0 0;
+  border: 0;
+  background: none;
   color: var(--home-accent);
+  font: inherit;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
 /* вся карточка кликабельна, но в разметке одна ссылка */
