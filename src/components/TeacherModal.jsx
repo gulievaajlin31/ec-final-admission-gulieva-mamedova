@@ -3,9 +3,7 @@
 // Как и окно направления, построено на нативном <dialog>:
 // фокус внутри окна, закрытие по Esc, крестику и клику по фону.
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Quote, X } from 'lucide-react';
-import { programs } from '../data/homeData';
+import { Quote, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import TeacherAvatar from './TeacherAvatar';
 import './TeacherModal.css';
@@ -13,8 +11,6 @@ import './TeacherModal.css';
 export default function TeacherModal({ teacher, onClose }) {
   const { t, tr } = useLanguage();
   const dialogRef = useRef(null);
-  // Если преподаватель ведёт направление — покажем ссылку на него
-  const program = teacher ? programs.find((p) => p.id === teacher.group) : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -73,17 +69,6 @@ export default function TeacherModal({ teacher, onClose }) {
                   <p key={index}>{paragraph}</p>
                 ))}
             </section>
-
-            {program && (
-              <Link
-                to="/#programs"
-                className="teacher-modal__program"
-                onClick={() => dialogRef.current.close()}
-              >
-                {t('teachers.programLink')}: {program.title}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            )}
           </div>
         </div>
       )}
