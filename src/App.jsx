@@ -9,6 +9,7 @@ import PageTransition from './components/PageTransition';
 import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import HowToApply from './pages/HowToApply';
+import Apply from './pages/Apply';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/how-to-apply" element={<HowToApply />} />
+          <Route path="/apply" element={<Apply />} />
           {/* "*" — любой адрес, который не совпал с маршрутами выше */}
           <Route path="*" element={<NotFound />} />
         </Routes>
