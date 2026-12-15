@@ -10,6 +10,7 @@ import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import HowToApply from './pages/HowToApply';
 import Apply from './pages/Apply';
+import Teachers from './pages/Teachers';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/how-to-apply" element={<HowToApply />} />
           <Route path="/apply" element={<Apply />} />
+          <Route path="/teachers" element={<Teachers />} />
           {/* "*" — любой адрес, который не совпал с маршрутами выше */}
           <Route path="*" element={<NotFound />} />
         </Routes>
