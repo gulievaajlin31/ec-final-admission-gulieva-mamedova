@@ -74,16 +74,15 @@ html:has(.teacher-modal[open]) {
   transform: rotate(90deg);
 }
 
-.teacher-modal__close:focus-visible,
-.teacher-modal__program:focus-visible {
+.teacher-modal__close:focus-visible {
   outline: 3px solid var(--tch-accent);
   outline-offset: 2px;
 }
 
 /* ---------- Фото ---------- */
 .teacher-modal__photo {
-  aspect-ratio: 4 / 5;
-  max-height: 46svh;
+  /* явная высота: с aspect-ratio + max-height сетка неверно считала строку и текст наезжал на фото */
+  height: min(46svh, 420px);
   width: 100%;
   overflow: hidden;
   background: var(--tch-accent-soft);
@@ -154,25 +153,6 @@ html:has(.teacher-modal[open]) {
   margin-top: 10px;
 }
 
-.teacher-modal__program {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 24px;
-  padding: 10px 16px;
-  border: 1.5px solid var(--tch-border);
-  border-radius: 12px;
-  color: var(--tch-accent);
-  font-weight: 700;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.teacher-modal__program:hover {
-  border-color: var(--tch-accent);
-  background: var(--tch-accent-soft);
-}
-
 /* ---------- Десктоп: фото слева, текст справа ---------- */
 @media (min-width: 760px) {
   .teacher-modal__inner {
@@ -181,8 +161,6 @@ html:has(.teacher-modal[open]) {
   }
 
   .teacher-modal__photo {
-    aspect-ratio: auto;
-    max-height: none;
     height: 100%;
   }
 
