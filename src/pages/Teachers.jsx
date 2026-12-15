@@ -10,8 +10,9 @@ import TeacherAvatar from '../components/TeacherAvatar';
 import TeacherModal from '../components/TeacherModal';
 import './Teachers.css';
 
-// Фильтры: все, руководство, по одному на направление и общие предметы
-const filters = ['all', 'leadership', ...programs.map((p) => p.id), 'general'];
+// Фильтры: все, руководство, направления и общие предметы — только те, где есть преподаватели
+const groups = ['leadership', ...programs.map((p) => p.id), 'general'];
+const filters = ['all', ...groups.filter((id) => teachers.some((teacher) => teacher.group === id))];
 
 const matchesFilter = (teacher, filter) => filter === 'all' || teacher.group === filter;
 
