@@ -171,7 +171,6 @@ export const programs = [
     base: BASE,
     tags: [{ ru: 'Сети', ky: 'Тармактар', en: 'Networks' }, 'Linux', 'Pentest'],
     popular: true, // TODO: заменить на реальные данные
-    href: '#program-cybersecurity', // TODO: заменить на маршрут страницы направления
   },
   {
     id: 'software-engineering',
@@ -186,7 +185,6 @@ export const programs = [
     base: BASE,
     tags: ['JavaScript', 'React', 'Python'],
     popular: true, // TODO: заменить на реальные данные
-    href: '#program-software-engineering', // TODO: заменить на маршрут страницы направления
   },
   {
     id: 'it-management',
@@ -201,7 +199,6 @@ export const programs = [
     base: BASE,
     tags: ['Scrum', { ru: 'Аналитика', ky: 'Аналитика', en: 'Analytics' }, 'Product'],
     popular: false,
-    href: '#program-it-management', // TODO: заменить на маршрут страницы направления
   },
   {
     id: 'design',
@@ -216,7 +213,6 @@ export const programs = [
     base: BASE,
     tags: ['Figma', 'UX/UI', { ru: 'Брендинг', ky: 'Брендинг', en: 'Branding' }],
     popular: false,
-    href: '#program-design', // TODO: заменить на маршрут страницы направления
   },
   {
     id: 'marketing',
@@ -235,7 +231,6 @@ export const programs = [
       { ru: 'Контент', ky: 'Контент', en: 'Content' },
     ],
     popular: false,
-    href: '#program-marketing', // TODO: заменить на маршрут страницы направления
   },
 ];
 
