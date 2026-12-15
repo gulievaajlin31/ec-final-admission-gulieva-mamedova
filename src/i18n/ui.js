@@ -58,7 +58,7 @@ const ru = {
   // Форма заявки (/apply)
   'apply.eyebrow': 'Приём 2027',
   'apply.title': 'Заявка на поступление',
-  'apply.text': 'Три коротких шага — около 3 минут. Черновик сохраняется, можно вернуться позже.',
+  'apply.text': 'Три коротких шага. Черновик сохраняется, можно вернуться позже.',
   'apply.progress': 'Шаг {n} из {total}',
   'apply.step.contacts': 'Контакты',
   'apply.step.study': 'Учёба',
@@ -199,7 +199,7 @@ const ky = {
   // Арыз формасы (/apply)
   'apply.eyebrow': 'Кабыл алуу 2027',
   'apply.title': 'Окууга кирүүгө арыз',
-  'apply.text': 'Үч кыска кадам — болжол менен 3 мүнөт. Долбоор сакталат, кийинчерээк кайтып келсеңиз болот.',
+  'apply.text': 'Үч кыска кадам. Долбоор сакталат, кийинчерээк кайтып келсеңиз болот.',
   'apply.progress': '{total} кадамдын {n}-кадамы',
   'apply.step.contacts': 'Байланыш',
   'apply.step.study': 'Окуу',
@@ -338,7 +338,7 @@ const en = {
   // Application form (/apply)
   'apply.eyebrow': 'Admissions 2027',
   'apply.title': 'Application form',
-  'apply.text': 'Three short steps — about 3 minutes. Your draft is saved, so you can come back later.',
+  'apply.text': 'Three short steps. Your draft is saved, so you can come back later.',
   'apply.progress': 'Step {n} of {total}',
   'apply.step.contacts': 'Contacts',
   'apply.step.study': 'Studies',
