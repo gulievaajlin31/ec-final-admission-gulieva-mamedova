@@ -6,27 +6,26 @@ export const contacts = {
   phone: '+996226142222', // для ссылки tel:
   phoneDisplay: '+996 (226) 14-22-22',
   whatsapp: 'https://wa.me/996226142222',
-  email: 'admission@ec-college.kg', // TODO: заменить на реальные данные
-  // TODO: заменить на реальные данные
+  email: 'info@college.edu.kg', // как на college.edu.kg
+  // Адрес, карта и часы работы — как на college.edu.kg
   address: {
     ru: 'г. Бишкек, ул. Сухэ-Батора, 23',
     ky: 'Бишкек ш., Сухэ-Батор к., 23',
-    en: '23 Suhe Batoras St., Bishkek',
+    en: '23 Suhe Bator St., Bishkek',
   },
-  mapUrl: 'https://maps.app.goo.gl/mHrpQ4hC1SJeACSf8', // TODO: заменить на реальные данные
-  // TODO: заменить на реальные данные
+  mapUrl: 'https://maps.app.goo.gl/mHrpQ4hC1SJeACSf8', // Google Maps: ул. Сухэ-Батора, 23
   workHours: {
-    ru: 'Пн–Пт 9:00–18:00, Сб 10:00–18:00',
-    ky: 'Дш–Жм 9:00–18:00, Иш 10:00–18:00',
-    en: 'Mon–Fri 9:00–18:00, Sat 10:00–18:00',
+    ru: 'Пн–Пт 9:00–17:00, Сб–Вс выходной',
+    ky: 'Дш–Жм 9:00–17:00, Иш–Жк дем алыш',
+    en: 'Mon–Fri 9:00–17:00, Sat–Sun closed',
   },
 };
 
-// Соцсети — заглушки. Брендовых иконок в lucide-react v1 нет,
+// Соцсети — как на college.edu.kg. Брендовых иконок в lucide-react v1 нет,
 // поэтому используем нейтральные иконки (iconName).
 export const socials = [
-  { id: 'instagram', label: 'Instagram', iconName: 'Camera', href: 'https://www.instagram.com/engineering.college.la?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==' }, // TODO: заменить на реальные данные
-  { id: 'telegram', label: 'Telegram', iconName: 'Send', href: 'https://t.me/' }, // TODO: заменить на реальные данные
+  { id: 'instagram', label: 'Instagram', iconName: 'Camera', href: 'https://www.instagram.com/engineering.college.la/' },
+  { id: 'telegram', label: 'Telegram', iconName: 'Send', href: 'https://t.me/+996226142222' },
   { id: 'whatsapp', label: 'WhatsApp', iconName: 'MessageCircle', href: contacts.whatsapp },
 ];
 
