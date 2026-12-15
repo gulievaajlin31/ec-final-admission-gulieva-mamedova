@@ -1,0 +1,400 @@
+/* src/components/ProgramModal.css — модальное окно направления.
+   Окно рендерится внутри .home, поэтому цвета берутся из переменных --home-*
+   (они уже переопределены для тёмной темы в Home.css). */
+
+/* Пока окно открыто, страница под ним не прокручивается */
+html:has(.program-modal[open]) {
+  overflow: hidden;
+}
+
+.program-modal {
+  width: min(880px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  padding: 0;
+  border: 1px solid var(--home-border);
+  border-radius: 24px;
+  background: var(--home-surface);
+  color: var(--home-text);
+  box-shadow: 0 32px 80px rgba(11, 18, 32, 0.35);
+  overflow: hidden;
+}
+
+.program-modal[open] {
+  display: flex;
+  animation: program-modal-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.program-modal::backdrop {
+  background: rgba(11, 18, 32, 0.55);
+  backdrop-filter: blur(6px);
+  animation: program-modal-fade 0.28s ease;
+}
+
+@keyframes program-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes program-modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.program-modal__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+/* ---------- Шапка ---------- */
+.program-modal__hero {
+  position: relative;
+  padding: 32px 32px 28px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(135deg, #1e5bd8 0%, #3b3fd8 55%, #6d3fd8 100%);
+  color: #ffffff;
+}
+
+.program-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.program-modal__close:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+.program-modal__close:focus-visible,
+.program-modal__apply:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--home-accent-strong);
+}
+
+.program-modal__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.program-modal__eyebrow {
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.program-modal__title {
+  margin: 6px 0 0;
+  padding-right: 40px;
+  color: #ffffff;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.15;
+}
+
+.program-modal__lead {
+  max-width: 640px;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+/* ---------- Содержимое ---------- */
+.program-modal__body {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 32px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.program-modal__facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+.program-modal__facts > div {
+  padding: 14px 16px;
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  background: var(--home-tint);
+}
+
+.program-modal__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--home-muted);
+  font-size: 13px;
+}
+
+.program-modal__facts dd {
+  margin: 4px 0 0;
+  color: var(--home-text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.program-modal__section {
+  margin-top: 32px;
+}
+
+.program-modal__heading {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.program-modal__about {
+  color: var(--home-muted);
+}
+
+.program-modal__features,
+.program-modal__semesters,
+.program-modal__semester ul,
+.program-modal__careers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-modal__features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.program-modal__feature {
+  padding: 18px;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+}
+
+.program-modal__feature-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--home-accent-soft);
+  color: var(--home-accent);
+}
+
+.program-modal__feature h4 {
+  margin: 12px 0 4px;
+  color: var(--home-text);
+  font-size: 16px;
+}
+
+.program-modal__feature p {
+  color: var(--home-muted);
+  font-size: 14px;
+}
+
+/* План: четыре семестра с линией прогресса сверху */
+.program-modal__semesters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.program-modal__semester {
+  position: relative;
+  padding: 18px 16px 16px;
+  border-radius: 16px;
+  background: var(--home-tint);
+}
+
+.program-modal__semester::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #1e5bd8, #6d3fd8);
+}
+
+.program-modal__semester-num {
+  color: var(--home-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.program-modal__semester h4 {
+  margin: 4px 0 10px;
+  color: var(--home-text);
+  font-size: 16px;
+}
+
+.program-modal__semester li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.program-modal__semester li + li {
+  margin-top: 6px;
+}
+
+.program-modal__semester li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--home-accent);
+  opacity: 0.6;
+}
+
+.program-modal__careers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.program-modal__careers li {
+  padding: 8px 14px;
+  border: 1px solid var(--home-border);
+  border-radius: 999px;
+  color: var(--home-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Подвал окна ---------- */
+.program-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 32px;
+  border-top: 1px solid var(--home-border);
+  background: var(--home-surface);
+}
+
+.program-modal__source {
+  color: var(--home-muted);
+  font-size: 13px;
+}
+
+.program-modal__apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--home-accent-strong);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.program-modal__apply:hover {
+  background: var(--home-accent-hover);
+  transform: translateX(2px);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 760px) {
+  .program-modal__facts,
+  .program-modal__semesters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .program-modal__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* На телефоне окно выезжает снизу и занимает почти весь экран */
+@media (max-width: 560px) {
+  .program-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92svh;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .program-modal[open] {
+    animation-name: program-modal-up;
+  }
+
+  .program-modal__hero {
+    padding: 24px 20px 22px;
+  }
+
+  .program-modal__body {
+    padding: 20px 20px 8px;
+  }
+
+  .program-modal__semesters {
+    grid-template-columns: 1fr;
+  }
+
+  .program-modal__footer {
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .program-modal__source {
+    display: none;
+  }
+
+  .program-modal__apply {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@keyframes program-modal-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-modal[open],
+  .program-modal::backdrop {
+    animation: none;
+  }
+
+  .program-modal__close:hover {
+    transform: none;
+  }
+}
