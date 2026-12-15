@@ -1,0 +1,215 @@
+/* src/components/TeacherModal.css — окно преподавателя.
+   Цвета — переменные --tch-* со страницы преподавателей (Teachers.css). */
+
+html:has(.teacher-modal[open]) {
+  overflow: hidden;
+}
+
+.teacher-modal {
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  padding: 0;
+  border: 1px solid var(--tch-border);
+  border-radius: 24px;
+  background: var(--tch-surface);
+  color: var(--tch-text);
+  box-shadow: 0 32px 80px rgba(11, 18, 32, 0.35);
+  overflow: hidden;
+}
+
+.teacher-modal[open] {
+  display: flex;
+  animation: teacher-modal-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.teacher-modal::backdrop {
+  background: rgba(11, 18, 32, 0.6);
+  backdrop-filter: blur(6px);
+  animation: teacher-modal-fade 0.3s ease;
+}
+
+@keyframes teacher-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes teacher-modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.teacher-modal__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.teacher-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 18, 32, 0.55);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.teacher-modal__close:hover {
+  background: rgba(11, 18, 32, 0.8);
+  transform: rotate(90deg);
+}
+
+.teacher-modal__close:focus-visible,
+.teacher-modal__program:focus-visible {
+  outline: 3px solid var(--tch-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Фото ---------- */
+.teacher-modal__photo {
+  aspect-ratio: 4 / 5;
+  max-height: 46svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--tch-accent-soft);
+}
+
+.teacher-modal__avatar.teacher-avatar--initials {
+  font-size: 72px;
+}
+
+/* ---------- Текст ---------- */
+.teacher-modal__content {
+  padding: 24px 20px 28px;
+}
+
+.teacher-modal__role {
+  color: var(--tch-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.teacher-modal__name {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.15;
+}
+
+.teacher-modal__quote {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 20px 20px 20px 22px;
+  border-left: 4px solid var(--tch-accent);
+  border-radius: 0 16px 16px 0;
+  background: var(--tch-accent-soft);
+}
+
+.teacher-modal__quote-icon {
+  position: absolute;
+  top: -14px;
+  right: 16px;
+  color: var(--tch-accent);
+  opacity: 0.35;
+}
+
+.teacher-modal__quote p {
+  color: var(--tch-text);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.teacher-modal__section {
+  margin-top: 24px;
+}
+
+.teacher-modal__section h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.teacher-modal__section p {
+  color: var(--tch-muted);
+  line-height: 1.6;
+}
+
+.teacher-modal__section p + p {
+  margin-top: 10px;
+}
+
+.teacher-modal__program {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--tch-border);
+  border-radius: 12px;
+  color: var(--tch-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.teacher-modal__program:hover {
+  border-color: var(--tch-accent);
+  background: var(--tch-accent-soft);
+}
+
+/* ---------- Десктоп: фото слева, текст справа ---------- */
+@media (min-width: 760px) {
+  .teacher-modal__inner {
+    grid-template-columns: 340px 1fr;
+    overflow: hidden;
+  }
+
+  .teacher-modal__photo {
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+  }
+
+  .teacher-modal__content {
+    max-height: calc(100svh - 48px);
+    padding: 40px 40px 36px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .teacher-modal__close {
+    background: var(--tch-accent-soft);
+    color: var(--tch-text);
+  }
+
+  .teacher-modal__close:hover {
+    background: var(--tch-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-modal[open],
+  .teacher-modal::backdrop {
+    animation: none;
+  }
+
+  .teacher-modal__close:hover {
+    transform: none;
+  }
+}
