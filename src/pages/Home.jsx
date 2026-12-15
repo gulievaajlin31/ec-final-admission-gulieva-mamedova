@@ -2,6 +2,7 @@
 // Главная страница приёмной комиссии E | C.
 // Все тексты и даты берутся из src/data/homeData.js,
 // строки интерфейса — из src/i18n/ui.js (на текущем языке через useLanguage).
+import { useState } from 'react';
 import {
   ArrowRight,
   BadgePercent,
@@ -29,6 +30,7 @@ import {
   steps,
 } from '../data/homeData';
 import { contacts } from '../data/footerData';
+import ProgramModal from '../components/ProgramModal';
 import { useLanguage } from '../i18n/LanguageContext';
 import './Home.css';
 
@@ -115,7 +117,7 @@ function DateItem({ item, today }) {
   );
 }
 
-function ProgramCard({ program }) {
+function ProgramCard({ program, onOpen }) {
   const { t, tr } = useLanguage();
   const Icon = icons[program.iconName];
   return (
@@ -144,11 +146,16 @@ function ProgramCard({ program }) {
         </span>
       </p>
 
-      <a href={program.href} className="program-card__link">
+      <button
+        type="button"
+        className="program-card__link"
+        onClick={() => onOpen(program)}
+        aria-haspopup="dialog"
+      >
         {t('home.more')}{' '}
         <span className="visually-hidden">{t('home.moreAbout', { title: program.title })}</span>
         <ArrowRight size={18} aria-hidden="true" />
-      </a>
+      </button>
     </article>
   );
 }
@@ -157,6 +164,8 @@ function ProgramCard({ program }) {
 
 export default function Home() {
   const { t, tr, tp, formatDate } = useLanguage();
+  // Направление, открытое в модальном окне «Подробнее» (null — окно закрыто)
+  const [openedProgram, setOpenedProgram] = useState(null);
   const today = startOfToday();
   const daysLeft = getDaysLeft(admissionStatus.deadline, today);
   const isOpen = admissionStatus.status === 'open';
@@ -236,9 +245,15 @@ export default function Home() {
 
           <div className="programs-grid">
             {programs.map((program) => (
-              <ProgramCard key={program.id} program={program} />
+              <ProgramCard key={program.id} program={program} onOpen={setOpenedProgram} />
             ))}
           </div>
+
+          <ProgramModal
+            program={openedProgram}
+            icon={openedProgram ? icons[openedProgram.iconName] : null}
+            onClose={() => setOpenedProgram(null)}
+          />
         </div>
       </section>
 
