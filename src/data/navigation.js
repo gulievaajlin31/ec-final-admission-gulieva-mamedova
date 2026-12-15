@@ -38,7 +38,7 @@ export const navigation = [
 
 export const applyButton = {
   label: { ru: 'Подать заявку', ky: 'Арыз берүү', en: 'Apply now' },
-  to: '/#apply',
+  to: '/apply',
 };
 
 // Ссылка ведёт на отдельную страницу (без якоря) — для неё используем NavLink

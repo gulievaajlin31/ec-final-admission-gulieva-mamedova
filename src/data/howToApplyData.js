@@ -301,8 +301,8 @@ export const faq = [
 ];
 
 // ---------- Кнопка подачи заявки ----------
-// Ведёт на главную к блоку с id="apply"
+// Ведёт на страницу формы заявки
 export const applyLink = {
   label: { ru: 'Перейти к подаче заявки', ky: 'Арыз берүүгө өтүү', en: 'Go to the application' },
-  to: '/#apply',
+  to: '/apply',
 };

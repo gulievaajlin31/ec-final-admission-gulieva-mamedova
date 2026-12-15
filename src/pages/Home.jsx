@@ -3,6 +3,7 @@
 // Все тексты и даты берутся из src/data/homeData.js,
 // строки интерфейса — из src/i18n/ui.js (на текущем языке через useLanguage).
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BadgePercent,
@@ -86,10 +87,22 @@ function StatusBadge({ status, label }) {
 }
 
 function ApplyButton({ href, label, variant = 'primary' }) {
-  return (
-    <a href={href} className={`home-btn home-btn--${variant}`}>
+  const content = (
+    <>
       {label}
       {variant !== 'secondary' && <ArrowRight size={20} aria-hidden="true" />}
+    </>
+  );
+  const className = `home-btn home-btn--${variant}`;
+  // Ссылки на другие страницы (/apply) — через роутер, чтобы учитывался basename на GitHub Pages;
+  // якоря на этой же странице (#programs) — обычной ссылкой
+  return href.startsWith('/') ? (
+    <Link to={href} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <a href={href} className={className}>
+      {content}
     </a>
   );
 }

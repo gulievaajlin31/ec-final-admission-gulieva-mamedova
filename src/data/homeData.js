@@ -53,7 +53,7 @@ export const hero = {
     ky: 'E | C колледжи — бул 70% практика, чыныгы долбоорлор жана окууга 100% чейин грант.',
     en: 'E | C College means 70% practice, real projects and tuition grants of up to 100%.',
   }, // TODO: заменить на реальные данные
-  primaryCta: { label: { ru: 'Подать заявку', ky: 'Арыз берүү', en: 'Apply now' }, href: '#apply' },
+  primaryCta: { label: { ru: 'Подать заявку', ky: 'Арыз берүү', en: 'Apply now' }, href: '/apply' },
   secondaryCta: {
     label: { ru: 'Выбрать направление', ky: 'Багытты тандоо', en: 'Choose a program' },
     href: '#programs',
