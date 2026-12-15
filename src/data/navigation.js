@@ -21,6 +21,11 @@ export const navigation = [
     label: { ru: 'Специальности', ky: 'Адистиктер', en: 'Programs' },
     to: '/#programs',
   },
+  {
+    id: 'teachers',
+    label: { ru: 'Преподаватели', ky: 'Окутуучулар', en: 'Teachers' },
+    to: '/teachers',
+  },
   { id: 'dates', label: { ru: 'Сроки', ky: 'Мөөнөттөр', en: 'Dates' }, to: '/#dates' },
   {
     id: 'documents',
