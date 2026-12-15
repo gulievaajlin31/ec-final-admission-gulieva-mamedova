@@ -3,6 +3,7 @@
 // Используем нативный <dialog>: showModal() сам ставит фокус внутрь окна,
 // не даёт уйти табом на страницу под ним и закрывается по Esc.
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
@@ -180,13 +181,14 @@ export default function ProgramModal({ program, icon: Icon, onClose }) {
 
           <footer className="program-modal__footer">
             <p className="program-modal__source">{t('program.source')}</p>
-            <a
-              href="#apply"
+            {/* Форма заявки откроется с уже выбранным направлением */}
+            <Link
+              to={`/apply?program=${program.id}`}
               className="program-modal__apply"
               onClick={() => dialogRef.current.close()}
             >
               {t('program.apply')} <ArrowRight size={18} aria-hidden="true" />
-            </a>
+            </Link>
           </footer>
         </div>
       )}
